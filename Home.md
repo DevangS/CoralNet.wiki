@@ -1,4 +1,4 @@
-## # Welcome to the CoralNet wiki!
+## Welcome to the CoralNet wiki!
 
 Take a look at the features of this project: [[Features]]
 
