@@ -1,4 +1,4 @@
-## Week 1
+## Week 1 (6/27/11 - 7/1)
  
 **Devang and Stephen**
 
@@ -14,10 +14,24 @@
 
 * Setup development blog  
 
-## Week 2
+## Week 2 (7/4 - 7/8)
 
 **Devang**  
  
 * Define apps for the project
 * Implement user system
-* Write models for everything
+
+
+## Week 3
+
+**Devang**
+
+## Week 4
+
+## Week 5
+
+## Week 6
+
+## Week 7
+
+## Week 8
