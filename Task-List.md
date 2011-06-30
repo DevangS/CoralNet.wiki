@@ -20,6 +20,7 @@
  
 * Define apps for the project
 * Implement user system
+* Create features page and README
 
 
 ## Week 3
