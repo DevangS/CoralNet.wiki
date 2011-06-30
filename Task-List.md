@@ -6,6 +6,7 @@
 * Setup development machines  
  
 **Devang**
+
 * Design the database layout on MySQL Workbench to determine how all the data for the project will be stored and related to each other  
 * Write Task List
 
