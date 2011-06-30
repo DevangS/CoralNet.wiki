@@ -1,0 +1,16 @@
+## Week 1
+ 
+**Devang and Stephen**
+
+* Meet with Jennifer Smith's research group to get feedback on the current software they use as well as talk to some human               annotators who would be the primary users of this project  
+* Setup development machines  
+ 
+**Devang**
+
+* Design the database layout on MySQL Workbench to determine how all the data for the project will be stored and related to each other  
+
+**Stephen**  
+
+* Setup development blog  
+
+## Week 2
