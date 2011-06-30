@@ -16,6 +16,8 @@
 
 ## Week 2
 
-**Devang**   
+**Devang**  
+ 
 * Define apps for the project
+* Implement user system
 * Write models for everything
