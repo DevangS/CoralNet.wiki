@@ -16,16 +16,28 @@
 
 ## Week 2 (7/4 - 7/8)
 
+**Devang and/or Stephen**
+
+* Explain the CoralNet/ICDB project in the CVCE meeting (continued from last week)
+
 **Devang**  
  
 * Define apps for the project
 * Implement user system
 * Create features page and README
 
+**Stephen**
 
-## Week 3
+* Implement Sources (image collections)
+** May or may not be integrated with user system yet
+* Create bug-report/feedback form
+
+
+## Week 3 (7/11 - 7/15)
 
 **Devang**
+
+**Stephen**
 
 ## Week 4
 
