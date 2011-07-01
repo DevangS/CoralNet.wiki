@@ -29,7 +29,7 @@
 **Stephen**
 
 * Implement Sources (image collections)
-** May or may not be integrated with user system yet
+    * May or may not be integrated with user system yet
 * Create bug-report/feedback form
 
 
