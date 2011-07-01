@@ -14,7 +14,7 @@
 
 * Setup development blog  
 
-## Week 2 (7/4 - 7/8)
+## Week 2 (7/5 - 7/8)
 
 **Devang and/or Stephen**
 
