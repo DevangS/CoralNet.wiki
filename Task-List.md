@@ -24,7 +24,7 @@
  
 * Define apps for the project
 * Implement user system
-* Create features page and README
+* Create features page
 
 **Stephen**
 
