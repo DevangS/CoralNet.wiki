@@ -36,7 +36,8 @@
 ## Week 3 (7/11 - 7/15)
 
 **Devang**
-
+* Build server
+* Create models for annotations 
 **Stephen**
 
 ## Week 4
