@@ -38,7 +38,8 @@
 **Devang** 
  
 * Build server
-* Create models for annotations 
+* Create models for annotations, images and labelsets
+
 **Stephen**
 
 ## Week 4
