@@ -43,10 +43,14 @@
 
 **Stephen**
 
+* Research interfaces between languages like Python, C, and JavaScript
 * Create a basic annotation tool
-* Create bug-report/feedback form
 
 ## Week 4
+
+**Stephen**
+
+* Create bug-report/feedback form
 
 ## Week 5
 
