@@ -29,8 +29,9 @@
 **Stephen**
 
 * Implement Sources (image collections)
-    * May or may not be integrated with user system yet
-* Create bug-report/feedback form
+    * _Not integrated with user system yet_
+    * _No image uploading yet_
+* _Create bug-report/feedback form (not done)_
 
 
 ## Week 3 (7/11 - 7/15)
@@ -41,6 +42,9 @@
 * Create models for annotations, images and labelsets
 
 **Stephen**
+
+* Create a basic annotation tool
+* Create bug-report/feedback form
 
 ## Week 4
 
