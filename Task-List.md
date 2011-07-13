@@ -44,7 +44,8 @@
 **Stephen**
 
 * Research interfaces between languages like Python, C, and JavaScript
-* Create a basic annotation tool
+* Fix the Image Source form to use Django's forms system
+* Create a proof-of-concept annotation tool (not necessarily integrated with webapp)
 
 ## Week 4
 
