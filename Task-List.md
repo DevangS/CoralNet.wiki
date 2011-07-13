@@ -52,6 +52,10 @@
 
 * Create bug-report/feedback form
 
+**Devang**
+
+* Harden the CoralNet server (add security)
+
 ## Week 5
 
 ## Week 6
