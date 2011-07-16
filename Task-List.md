@@ -51,6 +51,7 @@
 
 **Stephen**
 
+* Extend Image Source integration with preferences, image uploading, and setting image data
 * Create bug-report/feedback form
 
 **Devang**
