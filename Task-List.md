@@ -57,6 +57,7 @@
 **Devang**
 
 * Harden the CoralNet server (add security)
+* Work on exporting functionality where the user can specify what datasets they want and the app generates it for them in CSV/Excel/GDocs
 
 ## Week 5
 
