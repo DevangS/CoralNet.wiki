@@ -69,8 +69,15 @@
 ## Week 6
 **Devang**
 
-* Write exporting functionality to CSV and Google Docs
+* Implement visualization of data ie how much of the coral from a particular source is bleached for exampel
 
 ## Week 7
+**Devang**
+
+* Write exporting functionality to CSV and Google Docs
 
 ## Week 8
+
+**Devang**
+
+* Implement Google Analytics
