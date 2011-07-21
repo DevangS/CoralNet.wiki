@@ -51,7 +51,7 @@
 
 **Stephen**
 
-* Extend Image Source integration with preferences, image uploading, and setting image data
+* Extend Image Source integration with preferences editing, user permissions, and better site navigation
 * Create bug-report/feedback form
 
 **Devang**
@@ -66,18 +66,35 @@
 * Make mockup of groups permissions
 * Implement groups permissions
 
+**Stephen**
+
+* Implement image uploading to Sources, and setting image data
+
 ## Week 6
 **Devang**
 
 * Implement visualization of data ie how much of the coral from a particular source is bleached for example
+
+**Stephen**
+
+* Implement annotations (more focus on website/database integration than the annotation tool)
 
 ## Week 7
 **Devang**
 
 * Write exporting functionality to CSV and Google Docs
 
+**Stephen**
+
+* Work on the annotation tool, and get feedback on it
+
 ## Week 8
 
 **Devang**
 
 * Implement Google Analytics
+
+**Stephen**
+
+* Continue work on the annotation tool (get feedback, add features, and improve the interface)
+* Google Maps support to locate a Source on a map
