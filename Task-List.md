@@ -69,7 +69,7 @@
 ## Week 6
 **Devang**
 
-* Implement visualization of data ie how much of the coral from a particular source is bleached for exampel
+* Implement visualization of data ie how much of the coral from a particular source is bleached for example
 
 ## Week 7
 **Devang**
