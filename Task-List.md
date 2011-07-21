@@ -57,11 +57,19 @@
 **Devang**
 
 * Harden the CoralNet server (add security)
-* Work on exporting functionality where the user can specify what datasets they want and the app generates it for them in CSV/Excel/GDocs
+* Fix network configuration for server
+* Setup Django and Git on server
 
 ## Week 5
+**Devang**
+
+* Make mockup of groups permissions
+* Implement groups permissions
 
 ## Week 6
+**Devang**
+
+* Write exporting functionality to CSV and Google Docs
 
 ## Week 7
 
