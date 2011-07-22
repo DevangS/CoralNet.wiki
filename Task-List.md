@@ -47,7 +47,7 @@
 * Fix the Image Source form to use Django's forms system
 * Create a proof-of-concept annotation tool (not necessarily integrated with webapp)
 
-## Week 4
+## Week 4 (7/18 - 7/22)
 
 **Stephen**
 
@@ -60,7 +60,7 @@
 * Fix network configuration for server
 * Setup Django and Git on server
 
-## Week 5
+## Week 5 (7/25 - 7/29)
 **Devang**
 
 * Make mockup of groups permissions
@@ -70,7 +70,7 @@
 
 * Implement image uploading to Sources, and setting image data
 
-## Week 6
+## Week 6 (8/1 - 8/5)
 **Devang**
 
 * Implement visualization of data ie how much of the coral from a particular source is bleached for example
@@ -79,7 +79,7 @@
 
 * Implement annotations (more focus on website/database integration than the annotation tool)
 
-## Week 7
+## Week 7 (8/8 - 8/12)
 **Devang**
 
 * Write exporting functionality to CSV and Google Docs
@@ -88,7 +88,7 @@
 
 * Work on the annotation tool, and get feedback on it
 
-## Week 8
+## Week 8 (8/15 - 8/19)
 
 **Devang**
 
