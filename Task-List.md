@@ -68,6 +68,7 @@
 **Stephen**
 
 * Look into database migration procedures with South
+* Set up server-error reporting (most likely with Sentry)
 * Create bug-report/feedback form
 
 ## Week 6 (8/1 - 8/5)
