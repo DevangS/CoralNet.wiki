@@ -67,7 +67,7 @@
 
 **Stephen**
 
-* Look into database migration with South
+* Look into database migration procedures with South
 * Create bug-report/feedback form
 
 ## Week 6 (8/1 - 8/5)
