@@ -52,7 +52,6 @@
 **Stephen**
 
 * Extend Image Source integration with preferences editing, user permissions, and better site navigation
-* Create bug-report/feedback form
 
 **Devang**
 
@@ -68,7 +67,8 @@
 
 **Stephen**
 
-* Implement image uploading to Sources, and setting image data
+* Look into database migration with South
+* Create bug-report/feedback form
 
 ## Week 6 (8/1 - 8/5)
 **Devang**
@@ -77,7 +77,8 @@
 
 **Stephen**
 
-* Implement annotations (more focus on website/database integration than the annotation tool)
+* Implement image uploading to Sources, and setting image data
+* Start to implement annotations (more focus on website/database integration than the annotation tool)
 
 ## Week 7 (8/8 - 8/12)
 **Devang**
@@ -86,6 +87,7 @@
 
 **Stephen**
 
+* Finish implementing annotations for website
 * Work on the annotation tool, and get feedback on it
 
 ## Week 8 (8/15 - 8/19)
