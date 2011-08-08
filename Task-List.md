@@ -103,7 +103,10 @@
 * Implement annotations (website/database integration)
 * Start work on the annotation tool
 
-## Post-Week 8
+## Week 9 (8/22 - 8/26)
+
+* Devang's volunteer period might officially end here? (Please confirm)
+* Stephen will still be an REU until mid-to-late September.
 
 **Stephen**
 
