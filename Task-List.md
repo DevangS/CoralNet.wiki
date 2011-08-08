@@ -78,8 +78,8 @@
 
 **Stephen**
 
-* Implement image uploading to Sources, and setting image data
-* Start to implement annotations (more focus on website/database integration than the annotation tool)
+* Improve site integration with Source permissions
+* _Implement image uploading to Sources, and setting image data (only barely started)_
 
 ## Week 7 (8/8 - 8/12)
 **Devang**
@@ -88,14 +88,22 @@
 
 **Stephen**
 
-* Finish implementing annotations for website
-* Work on the annotation tool, and get feedback on it
+* Implement image uploading and setting image data
+* Merge Image Sources and Annotation Efforts into Projects
+* Add "View" and "View/Edit" permission levels (alongside the existing "Admin") for Projects
 
 ## Week 8 (8/15 - 8/19)
 
 **Devang**
 
 * Implement Google Analytics
+
+**Stephen**
+
+* Implement annotations (website/database integration)
+* Start work on the annotation tool
+
+## Post-Week 8
 
 **Stephen**
 
