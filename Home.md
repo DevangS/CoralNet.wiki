@@ -2,7 +2,7 @@
 
 * [[Setting up a development machine|Setup]]
 * [[CoralNet - Developer Documentation|Developer Docs]]
-* [[CoralNet - User Help/Documentation|User Docs]]
+* [[CoralNet - User Guide|User Guide]]
 
 
 ## Old pages/links
