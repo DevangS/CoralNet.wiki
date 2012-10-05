@@ -1,7 +1,12 @@
-## Welcome to the CoralNet wiki!
+## Contents
 
-Take a look at the features of this project: [[Features]]
+* [[Setting up a development machine|Setup]]
+* [[CoralNet - Developer Documentation|Developer Docs]]
+* [[CoralNet - User Help/Documentation|User Docs]]
 
-Take a look at the past, current, and future direction of this project: [[Task List]]
 
-Take a look at the [[Development Blog|http://coraldatabase.blogspot.com/]]
+## Old pages/links
+
+* [[Features]]
+* [[Task List]]
+* [[Development Blog|http://coraldatabase.blogspot.com/]]
