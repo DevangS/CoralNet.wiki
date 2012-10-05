@@ -1,4 +1,4 @@
-This page is about setting up your own machine to develop and run the CoralNet project.
+This page is about setting up your own machine to develop and run the CoralNet project (or a fork of the project).
 
 ## Git and GitHub - getting the code repository
 
@@ -10,3 +10,28 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
 ## MySQL
 
 ## Django and Python packages
+
+## Development Environment
+
+Here are some recommended programs to use for Django coding.
+
+### PyCharm IDE
+* [[Get it here.|http://www.jetbrains.com/pycharm/]]
+* It's not freeware (although you can get a 30-day free trial to try it out).  [[See here|http://www.jetbrains.com/pycharm/buy/index.jsp]] for licensing options.  In particular:
+    * If you're a student, you may be able to apply for a Classroom License for free, or an Academic License for $29.
+    * You could just get a Personal License for $99.
+    * As of 2012 October 5, we're not sure if CoralNet developers could get a free Open Source License, but it's something we should look into later.
+* Pros:
+    * Great support for Django, such as server debugging, template syntax highlighting, relevant code suggestions, and generally understanding the structure of a Django project.
+    * Syntax highlighting and code suggestions for client-side languages such as Javascript and CSS.
+    * Integration with version control, particularly Git, and a very good Diff tool.
+* Cons:
+    * Uses a lot of resources, so can be slow on less powerful machines (such as a netbook with an Atom processor and 2 GB memory).
+    * Code suggestions are occasionally a bit overzealous.  However, the kinds of suggestions can be turned off individually.
+
+### Other IDEs
+*  Wingware, Komodo IDE, Aptana Studio, PyScripter
+
+### Text Editors
+* Komodo Edit, JEdit, Notepad++, Vim, Emacs
+* Just make sure you have these configured so that Python indentation isn't a chore.  Python doesn't like tab characters, and standard indentation is 4 spaces per indent.  [[Here|http://www.vex.net/~x/python_and_vim.html]] is an example of a possible Vim setup for working with Python.
