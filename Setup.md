@@ -20,7 +20,13 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
         * Enable InnoDB tables.  It's very important that the database tables support transactions.
         * Enable TCP/IP networking.  This will make it possible (or at least much easier) for Django to connect to MySQL.
         * When you set the root password, remember what that password is.
-* (To be continued)
+* Create a database and a user
+    * Now that you've installed and configured MySQL, start the MySQL Server command line.
+    * You'll be asked for the root password, so enter the root password.  Then you'll be able to start entering MySQL commands.
+    * Create a database to use for your development server.  If you wanted to name the database _coralnet_, then use: `CREATE DATABASE coralnet;`
+    * Create a user for Django to log in as to access the database.  If you wanted the username _usernamehere_ and the password _passwordhere_, then use: `CREATE USER 'usernamehere'@'localhost' IDENTIFIED BY 'passwordhere';`
+    * Give that user permission to do anything with the database: `GRANT ALL ON coralnet.* TO 'usernamehere'@'localhost';`
+    * When running Django unit tests, a separate test database is created, used for the duration of the test, and then destroyed after tests are finished.  That test database has the same name as your main database, except it's prefixed with "test_".  You'll want to grant permission to do anything with this test database, too: `GRANT ALL ON test_coralnet.* TO 'usernamehere'@'localhost';`
 
 ## Django and Python packages
 
