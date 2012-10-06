@@ -9,6 +9,19 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
 
 ## MySQL
 
+[[Setup guide on the MySQL site|http://dev.mysql.com/doc/refman/5.1/en/installing.html]]
+* [[Download|http://www.mysql.com/downloads/mysql/5.1.html]]
+    * We use MySQL 5.1 (as of 2012 October 5).  All CoralNet developers should use the same version of MySQL.
+    * Some of the Windows packages are labelled as "Essentials" and some aren't (Essentials is a smaller package).  Essentials will suffice for CoralNet development.
+    * If your have a 32-bit machine, get 32-bit MySQL.  If you have a 64-bit machine, either 64 or 32 bit MySQL should be fine.  32 vs. 64 bit shouldn't raise any compatibility issues between developers.
+    * After picking a package to download, skip the registration stuff; just scroll down and click "No thanks, just start my download!".
+* Setup
+    * There's a setup wizard for Windows, and other setup methods for other OSes.  Whichever way you install, make sure you do these things:
+        * Enable InnoDB tables.  It's very important that the database tables support transactions.
+        * Enable TCP/IP networking.  This will make it possible (or at least much easier) for Django to connect to MySQL.
+        * When you set the root password, remember what that password is.
+* (To be continued)
+
 ## Django and Python packages
 
 ## Development Environment
