@@ -28,7 +28,7 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
     * Give that user permission to do anything with the database: `GRANT ALL ON coralnet.* TO 'usernamehere'@'localhost';`
     * When running Django unit tests, a separate test database is created, used for the duration of the test, and then destroyed after tests are finished.  That test database has the same name as your main database, except it's prefixed with "test_".  You'll want to grant permission to do anything with this test database, too: `GRANT ALL ON test_coralnet.* TO 'usernamehere'@'localhost';`
 
-## Django and Python packages
+## Python
 
 * [[Install Python|http://www.python.org/getit/]]
     * CoralNet uses Python 2.7.1 (as of 2012 October 6).  Anything 2.7.x should be fine for development, so if you already have Python and the version number is 2.7.0 through 2.7.3, then use that.
@@ -36,7 +36,30 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
     * 3.x should be avoided for now, as some common functions will not work in 3 the same way it did in 2.  [[See here|http://docs.python.org/release/3.0.1/whatsnew/3.0.html]] for examples of Python 2 vs. 3 differences.  Notable differences include `print 'hello'` becoming `print('hello')`, and `dict.keys()` returning a "view" instead of a list.  Another reason to avoid 3.x for now is that some of the Python packages we use may outright refuse to install when seeing your Python is 3.x, because the package was coded for 2.x.
     * Note that you may have multiple versions of Python on the same machine without problems.  For example, on Windows you can have `C:\Python26` and `C:\Python27` side by side, or perhaps `usr/lib/python27` and `usr/lib/python33` on Linux.  Just be sure to set your system path so that when you call `python`, `easy_install`, `pip`, etc., you're actually referring to the Python installation that you think you are.
 
-* TODO: Python packages and virtualenv
+## Django and other Python packages
+
+* Download and install manually:
+    * [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
+    * pip
+    * MySQL-Python
+    * PyYAML
+* Download and install with pip:
+    * (TODO: Explain the pip install command)
+    * django==1.3.0
+    * django-userena==1.0.1
+    * django-guardian
+    * easy_thumbnails
+    * South
+    * django-reversion==1.5.0
+    * django-sentry<1.13
+        * Make sure you install 'django-sentry', not 'sentry'.
+        * 1.13 and above obsolete sentry.client, which we use, so specify <1.13.
+    * django-dajaxice
+    * django-dajax
+    * django-celery
+    * GChartWrapper
+    * django-supervisor
+        * TODO: Mention the workaround to the trailing-slash problem.
 
 ## Development Environment
 
