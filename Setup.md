@@ -36,11 +36,13 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
     * 3.x should be avoided for now, as some common functions will not work in 3 the same way it did in 2.  [[See here|http://docs.python.org/release/3.0.1/whatsnew/3.0.html]] for examples of Python 2 vs. 3 differences.  Notable differences include `print 'hello'` becoming `print('hello')`, and `dict.keys()` returning a "view" instead of a list.  Another reason to avoid 3.x for now is that some of the Python packages we use may outright refuse to install when seeing your Python is 3.x, because the package was coded for 2.x.
     * Note that you may have multiple versions of Python on the same machine without problems.  For example, on Windows you can have `C:\Python26` and `C:\Python27` side by side, or perhaps `usr/lib/python27` and `usr/lib/python33` on Linux.  Just be sure to set your system path so that when you call `python`, `easy_install`, `pip`, etc., you're actually referring to the Python installation that you think you are.
 
-## Django and other Python packages
+## Python utilities and packages
 
 * Download and install manually:
     * [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
-    * pip
+        * If you have previous installs of Django or other packages, and you want to keep those previous installs at particular version numbers, then consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
+    * [[pip|http://www.pip-installer.org/en/latest/installing.html]]
+        * There are two main tools used to install Python packages: pip, and easy_install (aka setuptools).  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
     * MySQL-Python
     * PyYAML
 * Download and install with pip:
