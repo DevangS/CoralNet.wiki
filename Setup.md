@@ -35,17 +35,20 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
     * 2.6.x could run into issues due to not supporting everything that 2.7.x has.  For example, 2.6.x doesn't have the `argparse` module, and doesn't have the [[curly-brace set literal syntax|http://stackoverflow.com/questions/2243049/what-do-you-think-about-pythons-new-set-literal-2-7a3]].
     * 3.x should be avoided for now, as some common functions will not work in 3 the same way it did in 2.  [[See here|http://docs.python.org/release/3.0.1/whatsnew/3.0.html]] for examples of Python 2 vs. 3 differences.  Notable differences include `print 'hello'` becoming `print('hello')`, and `dict.keys()` returning a "view" instead of a list.  Another reason to avoid 3.x for now is that some of the Python packages we use may outright refuse to install when seeing your Python is 3.x, because the package was coded for 2.x.
     * Note that you may have multiple versions of Python on the same machine without problems.  For example, on Windows you can have `C:\Python26` and `C:\Python27` side by side, or perhaps `usr/lib/python27` and `usr/lib/python33` on Linux.  Just be sure to set your system path so that when you call `python`, `easy_install`, `pip`, etc., you're actually referring to the Python installation that you think you are.
+    * For Windows, if your have a 32-bit machine, get 32-bit Python.  If you have a 64-bit machine, it's recommended to still get 32-bit Python.  64 bit is workable, but [[can make things tricky|http://tech.valgog.com/2010/01/after-installing-64-bit-windows-7-at.html]]; also, certain Python utilities like PyYAML don't seem to have 64-bit Windows binaries.
 
 ## Python utilities and packages
 
-* Download and install manually:
-    * [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
-        * If you have previous installs of Django or other packages, and you want to keep those previous installs at particular version numbers, then consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
+* Utilities to download and install:
     * [[pip|http://www.pip-installer.org/en/latest/installing.html]]
         * There are two main tools used to install Python packages: pip, and easy_install (aka setuptools).  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
-    * MySQL-Python
-    * PyYAML
-* Download and install with pip:
+    * MySQL-Python adapter
+        * Install from [[source (.tar.gz)|http://sourceforge.net/projects/mysql-python/files/mysql-python/1.2.3/]], or via [[Windows binary|http://www.codegood.com/archives/129]].  If from a Windows binary, make sure to get 32 bit if your Python installation is 32 bit, or 64 bit if your Python is 64 bit.
+    * [[PyYAML|http://pyyaml.org/wiki/PyYAML]]
+        * As of 2012 October 7, this is required to run most of the Django unit tests, because the fixtures (which specify initial database data) are written in YAML.
+    * [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
+        * Optional.  If you have previous installs of Django or other packages, and you want to keep those previous installs at particular version numbers, then consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
+* Packages to download and install with pip:
     * (TODO: Explain the pip install command)
     * django==1.3.0
     * django-userena==1.0.1
