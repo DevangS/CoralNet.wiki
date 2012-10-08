@@ -55,6 +55,7 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
         * Upgrade an installation, without touching dependency packages: `pip install -U --no-deps my-package`
         * Install version 1.2.3 of my-package: `pip install my-package==1.2.3`
         * Install the latest version of my-package that's less than 1.2: `pip install my-package<1.2`
+        * Uninstall my-package: `pip uninstall my-package`
     * Packages to install for CoralNet:
         * django==1.3.0
         * django-userena==1.0.1
