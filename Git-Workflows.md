@@ -1,0 +1,79 @@
+### Checking status
+
+At any time, if you're not sure of the status of changed files, branches, etc., you can and should check the status of things with the following commands:
+* `git status`
+* `gitk`
+
+
+
+### Updating your local repository
+
+* Update origin, which is your local copy of the remote repo: `git fetch origin`.  If you get any output on this command, then there's something new from the upstream master branch, and should proceed with the rest of these steps.
+
+* If you currently have any changes that you don't want to commit yet:
+
+    * Stash your changes for now: `git stash`
+    
+* If you currently have any changes that you just want to get rid of:
+
+    * Revert those changes: `git checkout -- <path to file>`
+    
+    * Revert all of your changes (careful, make sure you really don't have any changes you want to keep): `git checkout -- .`
+    
+* Say that the origin just got some updates on the master branch.  We'll want to update the local master branch to get those changes, too.  First, switch to the local master branch: `git checkout master`
+
+* Update that branch to origin/master: `git rebase origin/master`
+
+* If you were working in a different branch, say feature-1, and you want feature-1 to get the master branch's changes:
+
+    * Change to branch feature-1: `git checkout feature-1`
+    
+    * Rebase that branch to master, so feature-1's commits get re-applied on top of the newest master branch: `git rebase master`
+    
+        * If a conflict arises between the upstream changes and your changes, git will say so.  See the "Handling Conflicts" procedure.
+        
+* If you stashed some changes earlier:
+
+    * Get those changes back: git stash pop
+    
+    
+    
+### Starting work on the code
+
+* First, follow the procedure on Updating.  If you don't have any changes yet or you aren't working in another branch yet, then disregard those parts of the procedure.
+
+* Typically, it's a good idea to commit your work in a branch other than the master branch.  Working in a branch other than master makes it much easier to merge your changes with any upstream changes.  It's recommended to create a branch named after whatever you're working on, like "language-change-form".  Here's how to create that branch, and simultaneously switch to that branch to start work: `git checkout -b language-change-form`.
+
+* Whenever you want to commit some changes, see the Committing procedure.
+
+
+
+### Committing
+
+It's recommended to use an IDE (such as PyCharm) or a similar tool when committing changes.  It will make reviewing changes much easier.  However, you can also commit via git commands:
+
+* To pick files to commit: `git add <path to file>`
+
+    * To undo a mistaken git add: `git reset <path to file>`
+    
+* Make sure that your current branch is the branch that you want to commit to.  For example, maybe you intend to commit to a branch called feature-2, instead of committing to master directly.  In that case, `git checkout feature-2` to switch to that branch.
+    
+* To do the commit: `git commit -m "Commit message here"`
+
+* If you want to undo a commit, [[see here|http://stackoverflow.com/a/6866485]].
+
+In general, it's a good idea to commit early and often instead of saving up for one massive commit.  This makes it easier to merge your changes with any changes from the upstream.
+
+
+
+### Pushing
+
+* Check your status to make sure you don't have any indexed, uncommitted changes.  If you do, commit, stash, or revert those changes, whatever is applicable.
+
+* Follow the procedure on Updating, first.  You need to make sure you merge with any upstream changes (by someone else) first, before pushing your own changes.
+
+* Now, suppose your changes have been committed to a branch called feature-2, and you ultimately want to push the changes to the remote master branch, origin/master.  You would first need to get your local master branch up to date with feature-2: `git checkout master` and then `git rebase feature-2`.
+
+* Now, your local master branch should have the changes you've made, and you can push them upstream: `git push origin master`
+
+* You can check that it succeeded by going on github.com and visiting the repository that you pushed to.
