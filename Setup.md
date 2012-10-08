@@ -7,6 +7,8 @@ The code repository is hosted here on GitHub.  To work on the code repository, y
 Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for setting up Git and GitHub.  Make sure to select your operating system at the top of the page.
 * As of 2012 October 5, the top of that guide suggests using [[GitHub's native app|https://github.com/blog/1127-github-for-windows]] for setting up and using Git and GitHub.  This hasn't yet been tried by anyone on the CoralNet team, but you're welcome to try it out.  It's available for Windows and Mac.
 
+TODO: Checking out the project code, getting permission to push, etc.
+
 ## MySQL
 
 [[Setup guide on the MySQL site|http://dev.mysql.com/doc/refman/5.1/en/installing.html]]
@@ -18,7 +20,7 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
 * If your have a 32-bit machine, get 32-bit MySQL.  If you have a 64-bit machine, either 64 or 32 bit MySQL should be fine.  32 vs. 64 bit shouldn't raise any compatibility issues between developers.
 * After picking a package to download, skip the registration stuff; just scroll down and click "No thanks, just start my download!".
 
-### Setup
+### Database server setup
 There's a setup wizard for Windows, and other setup methods for other OSes.  Whichever way you install, make sure you do these things:
 * Enable InnoDB tables.  It's very important that the database tables support transactions.
 * Enable TCP/IP networking.  This will make it possible (or at least much easier) for Django to connect to MySQL.
@@ -120,3 +122,21 @@ The following files aren't in the Git repository, but must be created on each ma
 * settings_2.py: Create this on the project root level, and use settings_2_example.py as an example.  This file is for Django settings that should differ between the production server and development machines, which is why it's not in the repository.
 * images/task_helpers.py: Use images/task_helpers_example.py as an example.  This is for calling system-specific external scripts/programs to perform certain asynchronous tasks.
 * templates/maintenance_notice.html: Use templates/maintenance_notice_example.html as an example.  This is for putting up a "under maintenance" message at the top of the website.  maintenance_notice.html will be changed whenever site maintenance begins or ends, and these changes shouldn't be considered code updates, so the file isn't in the repository.
+* Some directories and their sub-directories may need to be created prior to Django creating files under them.  These directories include PROCESSING_ROOT, TEST_PROCESSING_ROOT, MEDIA_ROOT, TEST_MEDIA_ROOT, and STATIC_ROOT.  An example of sub-directories that may need to be created: data/original/ under MEDIA_ROOT and TEST_MEDIA_ROOT.  You'll know later if you need to create these directories if Django gets a "permission denied" error when trying to create files under them.
+
+### Creating the database tables
+* Make sure you've installed South (the Python package) before proceeding.
+* Make sure that in settings_2.py, the DATABASES setting's NAME, USER, and PASSWORD correspond to the database name, username, and user password that you created when configuring MySQL.  Using the example given in the MySQL setup section, NAME would be `'coralnet'`, USER would be `'usernamehere'`, and PASSWORD would be `'passwordhere'`.  If you don't configure DATABASES correctly, you'll probably get some kind of "permission denied" error on the following steps.
+* From the project root directory, run `python manage.py syncdb` to create the database tables that aren't under South control.
+* Then run `python manage.py migrate` to create the database tables that are under South control.  Note that this is done by creating some initial tables and then applying a bunch of changes to them (these changes corresponded to how CoralNet's database tables changed over time), so it can take a little while to complete.
+
+### Collecting static files
+From the project root directory, run `python manage.py collectstatic` and reply 'yes' to the prompt.  This will collect static files (CSS, Javascript, etc.) to the STATIC_ROOT directory.  When DEBUG is False (this includes all runs of unit tests), static files must be collected to this directory in order to be served to the web browser.
+
+For info, see (TODO: Documentation on static files)
+
+### Running
+
+Try running the server. (TODO)
+
+Try running the unit tests. (TODO)
