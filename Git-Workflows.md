@@ -1,3 +1,7 @@
+The procedures/workflows on this page are merely suggested workflows for working with Git; there are many different Git workflows that are popular, so feel free to use whatever kind of workflow you like.  Also, most of these workflows talk about working with Git from a command line interface.  However, graphical user interfaces (such as the GitHub native app, or Git GUI) can accomplish mostly the same things.
+
+
+
 ### Checking status
 
 At any time, if you're not sure of the status of changed files, branches, etc., you can and should check the status of things with the following commands:
@@ -50,7 +54,7 @@ At any time, if you're not sure of the status of changed files, branches, etc., 
 
 ### Committing
 
-It's recommended to use an IDE (such as PyCharm) or a similar tool when committing changes.  It will make reviewing changes much easier.  However, you can also commit via git commands:
+It's highly recommended to use an IDE (such as PyCharm) or a similar tool for committing changes.  It will make reviewing changes much easier.  However, you can also commit via git commands:
 
 * To pick files to commit: `git add <path to file>`
 
