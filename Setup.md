@@ -73,7 +73,6 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
         * django-celery
         * GChartWrapper
         * django-supervisor
-            * The installation may fail due to an error about a trailing slash.  If so, try following the workaround described in [[this issue|https://github.com/rfk/django-supervisor/issues/28]].
     * Notes:
         * Many of the above packages will also auto-install other packages as dependencies, particularly django-sentry.
         * On Windows, if you get an error saying "Unable to find vcvarsall.bat", try [[this workaround|http://stackoverflow.com/a/5051281/859858]]. (Yes, unfortunately, it requires installing MinGW if you don't have it already.)
