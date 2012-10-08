@@ -1,13 +1,21 @@
 This page is about setting up your own machine to develop and run the CoralNet project (or a fork of the project).
 
-## Git and GitHub - getting the code repository
+## Git and GitHub
 
-The code repository is hosted here on GitHub.  To work on the code repository, you'll need to set up with Git and GitHub.
+### Setting up Git and GitHub
 
 Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for setting up Git and GitHub.  Make sure to select your operating system at the top of the page.
 * As of 2012 October 5, the top of that guide suggests using [[GitHub's native app|https://github.com/blog/1127-github-for-windows]] for setting up and using Git and GitHub.  This hasn't yet been tried by anyone on the CoralNet team, but you're welcome to try it out.  It's available for Windows and Mac.
 
-TODO: Checking out the project code, getting permission to push, etc.
+### Contributing
+
+* Core collaborators, who can push directly to the main CoralNet repository, can only be added manually by the repository admin.  In general, we don't accept requests for core team members.
+* Anyone is welcome to fork the CoralNet repository and submit pull requests.  For more information, [[see here|https://help.github.com/articles/fork-a-repo]].
+* Lighter ways of contributing to the project include creating Issues and submitting patches.
+
+### Getting the code repository onto your machine
+
+* Run a `git clone` command on the repository you're going to work on.  For example, for the main CoralNet project, it's `git clone https://github.com/DevangS/CoralNet.git`.
 
 ## MySQL
 
