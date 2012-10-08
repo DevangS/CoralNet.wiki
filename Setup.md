@@ -10,72 +10,80 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
 ## MySQL
 
 [[Setup guide on the MySQL site|http://dev.mysql.com/doc/refman/5.1/en/installing.html]]
-* [[Download|http://www.mysql.com/downloads/mysql/5.1.html]]
-    * We use MySQL 5.1 (as of 2012 October 5).  All CoralNet developers should use the same version of MySQL.
-    * Some of the Windows packages are labelled as "Essentials" and some aren't (Essentials is a smaller package).  Essentials will suffice for CoralNet development.
-    * If your have a 32-bit machine, get 32-bit MySQL.  If you have a 64-bit machine, either 64 or 32 bit MySQL should be fine.  32 vs. 64 bit shouldn't raise any compatibility issues between developers.
-    * After picking a package to download, skip the registration stuff; just scroll down and click "No thanks, just start my download!".
-* Setup
-    * There's a setup wizard for Windows, and other setup methods for other OSes.  Whichever way you install, make sure you do these things:
-        * Enable InnoDB tables.  It's very important that the database tables support transactions.
-        * Enable TCP/IP networking.  This will make it possible (or at least much easier) for Django to connect to MySQL.
-        * When you set the root password, remember what that password is.
-* Create a database and a user
-    * Now that you've installed and configured MySQL, start the MySQL Server command line.
-    * You'll be asked for the root password, so enter the root password.  Then you'll be able to start entering MySQL commands.
-    * Create a database to use for your development server.  If you wanted to name the database _coralnet_, then use: `CREATE DATABASE coralnet;`
-    * Create a user for Django to log in as to access the database.  If you wanted the username _usernamehere_ and the password _passwordhere_, then use: `CREATE USER 'usernamehere'@'localhost' IDENTIFIED BY 'passwordhere';`
-    * Give that user permission to do anything with the database: `GRANT ALL ON coralnet.* TO 'usernamehere'@'localhost';`
-    * When running Django unit tests, a separate test database is created, used for the duration of the test, and then destroyed after tests are finished.  That test database has the same name as your main database, except it's prefixed with "test_".  You'll want to grant permission to do anything with this test database, too: `GRANT ALL ON test_coralnet.* TO 'usernamehere'@'localhost';`
+
+### Download
+* [[Here|http://www.mysql.com/downloads/mysql/5.1.html]]
+* We use MySQL 5.1 (as of 2012 October 5).  All CoralNet developers should use the same version of MySQL.
+* Some of the Windows packages are labelled as "Essentials" and some aren't (Essentials is a smaller package).  Essentials will suffice for CoralNet development.
+* If your have a 32-bit machine, get 32-bit MySQL.  If you have a 64-bit machine, either 64 or 32 bit MySQL should be fine.  32 vs. 64 bit shouldn't raise any compatibility issues between developers.
+* After picking a package to download, skip the registration stuff; just scroll down and click "No thanks, just start my download!".
+
+### Setup
+There's a setup wizard for Windows, and other setup methods for other OSes.  Whichever way you install, make sure you do these things:
+* Enable InnoDB tables.  It's very important that the database tables support transactions.
+* Enable TCP/IP networking.  This will make it possible (or at least much easier) for Django to connect to MySQL.
+* When you set the root password, remember what that password is.
+
+### Create a database and a user
+* Now that you've installed and configured MySQL, start the MySQL Server command line.
+* You'll be asked for the root password, so enter the root password.  Then you'll be able to start entering MySQL commands.
+* Create a database to use for your development server.  If you wanted to name the database _coralnet_, then use: `CREATE DATABASE coralnet;`
+* Create a user for Django to log in as to access the database.  If you wanted the username _usernamehere_ and the password _passwordhere_, then use: `CREATE USER 'usernamehere'@'localhost' IDENTIFIED BY 'passwordhere';`
+* Give that user permission to do anything with the database: `GRANT ALL ON coralnet.* TO 'usernamehere'@'localhost';`
+* When running Django unit tests, a separate test database is created, used for the duration of the test, and then destroyed after tests are finished.  That test database has the same name as your main database, except it's prefixed with "test_".  You'll want to grant permission to do anything with this test database, too: `GRANT ALL ON test_coralnet.* TO 'usernamehere'@'localhost';`
 
 ## Python
 
-* [[Install Python|http://www.python.org/getit/]]
-    * CoralNet uses Python 2.7.1 (as of 2012 October 6).  Anything 2.7.x should be fine for development, so if you already have Python and the version number is 2.7.0 through 2.7.3, then use that.
-    * 2.6.x could run into issues due to not supporting everything that 2.7.x has.  For example, 2.6.x doesn't have the `argparse` module, and doesn't have the [[curly-brace set literal syntax|http://stackoverflow.com/questions/2243049/what-do-you-think-about-pythons-new-set-literal-2-7a3]].
-    * 3.x should be avoided for now, as some common functions will not work in 3 the same way it did in 2.  [[See here|http://docs.python.org/release/3.0.1/whatsnew/3.0.html]] for examples of Python 2 vs. 3 differences.  Notable differences include `print 'hello'` becoming `print('hello')`, and `dict.keys()` returning a "view" instead of a list.  Another reason to avoid 3.x for now is that some of the Python packages we use may outright refuse to install when seeing your Python is 3.x, because the package was coded for 2.x.
-    * Note that you may have multiple versions of Python on the same machine without problems.  For example, on Windows you can have `C:\Python26` and `C:\Python27` side by side, or perhaps `usr/lib/python27` and `usr/lib/python33` on Linux.  Just be sure to set your system path so that when you call `python`, `easy_install`, `pip`, etc., you're actually referring to the Python installation that you think you are.
-    * For Windows, if your have a 32-bit machine, get 32-bit Python.  If you have a 64-bit machine, it's recommended to still get 32-bit Python.  64 bit is workable, but [[can make things tricky|http://tech.valgog.com/2010/01/after-installing-64-bit-windows-7-at.html]]; also, certain Python utilities like PyYAML don't seem to have 64-bit Windows binaries.
+[[Install Python|http://www.python.org/getit/]]
+* CoralNet uses Python 2.7.1 (as of 2012 October 6).  Anything 2.7.x should be fine for development, so if you already have Python and the version number is 2.7.0 through 2.7.3, then use that.
+* 2.6.x could run into issues due to not supporting everything that 2.7.x has.  For example, 2.6.x doesn't have the `argparse` module, and doesn't have the [[curly-brace set literal syntax|http://stackoverflow.com/questions/2243049/what-do-you-think-about-pythons-new-set-literal-2-7a3]].
+* 3.x should be avoided for now, as some common functions will not work in 3 the same way it did in 2.  [[See here|http://docs.python.org/release/3.0.1/whatsnew/3.0.html]] for examples of Python 2 vs. 3 differences.  Notable differences include `print 'hello'` becoming `print('hello')`, and `dict.keys()` returning a "view" instead of a list.  Another reason to avoid 3.x for now is that some of the Python packages we use may outright refuse to install when seeing your Python is 3.x, because the package was coded for 2.x.
+* Note that you may have multiple versions of Python on the same machine without problems.  For example, on Windows you can have `C:\Python26` and `C:\Python27` side by side, or perhaps `usr/lib/python27` and `usr/lib/python33` on Linux.  Just be sure to set your system path so that when you call `python`, `easy_install`, `pip`, etc., you're actually referring to the Python installation that you think you are.
+* For Windows, if your have a 32-bit machine, get 32-bit Python.  If you have a 64-bit machine, it's recommended to still get 32-bit Python.  64 bit is workable, but [[can make things tricky|http://tech.valgog.com/2010/01/after-installing-64-bit-windows-7-at.html]]; also, certain Python utilities like PyYAML don't seem to have 64-bit Windows binaries.
 
 ## Python utilities and packages
 
-* Utilities to download and install:
-    * [[pip|http://www.pip-installer.org/en/latest/installing.html]]
-        * There are two main tools used to install Python packages: pip, and easy_install (aka setuptools).  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
-    * MySQL-Python adapter
-        * Install from [[source (.tar.gz)|http://sourceforge.net/projects/mysql-python/files/mysql-python/1.2.3/]], or via [[Windows binary|http://www.codegood.com/archives/129]].  If from a Windows binary, make sure to get 32 bit if your Python installation is 32 bit, or 64 bit if your Python is 64 bit.
-    * [[PyYAML|http://pyyaml.org/wiki/PyYAML]]
-        * As of 2012 October 7, this is required to run most of the Django unit tests, because the fixtures (which specify initial database data) are written in YAML.
-    * [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
-        * Optional.  If you have previous installs of Django or other packages, and you want to keep those previous installs at particular version numbers, then consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
-* Installing packages with pip
-    * [[Using pip|http://www.pip-installer.org/en/latest/usage.html]] - here are some commonly useful commands:
-        * Install the latest version of my-package: `pip install my-package`
-        * Upgrade an existing installation: `pip install -U my-package`
-        * Upgrade an installation, without touching dependency packages: `pip install -U --no-deps my-package`
-        * Install version 1.2.3 of my-package: `pip install my-package==1.2.3`
-        * Install the latest version of my-package that's less than 1.2: `pip install my-package<1.2`
-        * Uninstall my-package: `pip uninstall my-package`
-    * Packages to install for CoralNet:
-        * django==1.3.0
-        * django-userena==1.0.1
-            * This will probably auto-install django-guardian and easy_thumbnails (listed below) as dependencies.  This is fine.
-        * django-guardian
-        * easy_thumbnails
-        * South
-        * django-reversion==1.5.0
-            * This should be updated if django is updated.  [[See here|https://github.com/etianen/django-reversion/wiki/Compatible-Django-Versions]].
-        * django-sentry<1.13
-            * Make sure you install 'django-sentry', not 'sentry'.
-            * 1.13 and above obsolete sentry.client, which we use, hence the <1.13.
-        * django-dajaxice
-        * django-dajax
-        * django-celery
-        * GChartWrapper
-        * django-supervisor
-    * Notes:
-        * Many of the above packages will also auto-install other packages as dependencies, particularly django-sentry.
-        * On Windows, if you get an error saying "Unable to find vcvarsall.bat", try [[this workaround|http://stackoverflow.com/a/5051281/859858]]. (Yes, unfortunately, it requires installing MinGW if you don't have it already.)
+### Utilities to download and install
+* [[pip|http://www.pip-installer.org/en/latest/installing.html]]
+    * There are two main tools used to install Python packages: pip, and easy_install (aka setuptools).  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
+* MySQL-Python adapter
+    * Install from [[source (.tar.gz)|http://sourceforge.net/projects/mysql-python/files/mysql-python/1.2.3/]], or via [[Windows binary|http://www.codegood.com/archives/129]].  If from a Windows binary, make sure to get 32 bit if your Python installation is 32 bit, or 64 bit if your Python is 64 bit.
+* [[PyYAML|http://pyyaml.org/wiki/PyYAML]]
+    * As of 2012 October 7, this is required to run most of the Django unit tests, because the fixtures (which specify initial database data) are written in YAML.
+* [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
+    * Optional.  If you have previous installs of Django or other packages, and you want to keep those previous installs at particular version numbers, then consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
+
+### Installing packages with pip
+
+[[Using pip|http://www.pip-installer.org/en/latest/usage.html]] - here are some commonly useful commands:
+* Install the latest version of my-package: `pip install my-package`
+* Upgrade an existing installation: `pip install -U my-package`
+* Upgrade an installation, without touching dependency packages: `pip install -U --no-deps my-package`
+* Install version 1.2.3 of my-package: `pip install my-package==1.2.3`
+* Install the latest version of my-package that's less than 1.2: `pip install my-package<1.2`
+* Uninstall my-package: `pip uninstall my-package`
+
+Packages to install for CoralNet:
+* django==1.3.0
+* django-userena==1.0.1
+    * This will probably auto-install django-guardian and easy_thumbnails (listed below) as dependencies.  This is fine.
+* django-guardian
+* easy_thumbnails
+* South
+* django-reversion==1.5.0
+    * This should be updated if django is updated.  [[See here|https://github.com/etianen/django-reversion/wiki/Compatible-Django-Versions]].
+* django-sentry<1.13
+    * Make sure you install 'django-sentry', not 'sentry'.
+    * 1.13 and above obsolete sentry.client, which we use, hence the <1.13.
+* django-dajaxice
+* django-dajax
+* django-celery
+* GChartWrapper
+* django-supervisor
+
+Notes:
+* Many of the above packages will also auto-install other packages as dependencies, particularly django-sentry.
+* On Windows, if you get an error saying "Unable to find vcvarsall.bat", try [[this workaround|http://stackoverflow.com/a/5051281/859858]]. (Yes, unfortunately, it requires installing MinGW if you don't have it already.)
 
 ## Development Environment
 
