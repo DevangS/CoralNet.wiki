@@ -48,23 +48,34 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
         * As of 2012 October 7, this is required to run most of the Django unit tests, because the fixtures (which specify initial database data) are written in YAML.
     * [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
         * Optional.  If you have previous installs of Django or other packages, and you want to keep those previous installs at particular version numbers, then consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
-* Packages to download and install with pip:
-    * (TODO: Explain the pip install command)
-    * django==1.3.0
-    * django-userena==1.0.1
-    * django-guardian
-    * easy_thumbnails
-    * South
-    * django-reversion==1.5.0
-    * django-sentry<1.13
-        * Make sure you install 'django-sentry', not 'sentry'.
-        * 1.13 and above obsolete sentry.client, which we use, so specify <1.13.
-    * django-dajaxice
-    * django-dajax
-    * django-celery
-    * GChartWrapper
-    * django-supervisor
-        * TODO: Mention the workaround to the trailing-slash problem.
+* Installing packages with pip
+    * [[Using pip|http://www.pip-installer.org/en/latest/usage.html]] - here are some commonly useful commands:
+        * Install the latest version of my-package: `pip install my-package`
+        * Upgrade an existing installation: `pip install -U my-package`
+        * Upgrade an installation, without touching dependency packages: `pip install -U --no-deps my-package`
+        * Install version 1.2.3 of my-package: `pip install my-package==1.2.3`
+        * Install the latest version of my-package that's less than 1.2: `pip install my-package<1.2`
+    * Packages to install for CoralNet:
+        * django==1.3.0
+        * django-userena==1.0.1
+            * This will probably auto-install django-guardian and easy_thumbnails (listed below) as dependencies.  This is fine.
+        * django-guardian
+        * easy_thumbnails
+        * South
+        * django-reversion==1.5.0
+            * This should be updated if django is updated.  [[See here|https://github.com/etianen/django-reversion/wiki/Compatible-Django-Versions]].
+        * django-sentry<1.13
+            * Make sure you install 'django-sentry', not 'sentry'.
+            * 1.13 and above obsolete sentry.client, which we use, hence the <1.13.
+        * django-dajaxice
+        * django-dajax
+        * django-celery
+        * GChartWrapper
+        * django-supervisor
+            * The installation may fail due to an error about a trailing slash.  If so, try following the workaround described in [[this issue|https://github.com/rfk/django-supervisor/issues/28]].
+    * Notes:
+        * Many of the above packages will also auto-install other packages as dependencies, particularly django-sentry.
+        * On Windows, if you get an error saying "Unable to find vcvarsall.bat", try [[this workaround|http://stackoverflow.com/a/5051281/859858]]. (Yes, unfortunately, it requires installing MinGW if you don't have it already.)
 
 ## Development Environment
 
