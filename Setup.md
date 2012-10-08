@@ -137,6 +137,10 @@ For info, see (TODO: Documentation on static files)
 
 ### Running
 
-Try running the server. (TODO)
+Try running the server.
+* From the project root directory, run `python manage.py runserver` and wait for the server to start.
+* Visit `http://127.0.0.1:8000/` in a web browser.  If things work, that should take you to the website homepage.
+* Visit various other pages using the links on the website.
 
-Try running the unit tests. (TODO)
+Try running some unit tests.
+* For more information, see (TODO: Documentation on unit tests)
