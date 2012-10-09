@@ -1,4 +1,4 @@
-This page is for information on the CoralNet codebase that developers need to know.
+This page is for information on the CoralNet codebase that developers need to know.  It only contains information specific to CoralNet; information general to Django can be found in the [[Django notes]] page.
 
 ## Maintenance notice
 
