@@ -72,6 +72,8 @@ In general, it's a good idea to commit early and often instead of saving up for 
 When you do a rebase to merge changes you made with changes someone else made, and the changes are in the same files, a conflict may occur.  Git will tell you if there are conflicts during the rebase.  Then, to resolve the conflicts:
 
 * Run a `git status` and see what's under "Unmerged paths."
-* Open each file under "Unmerged paths" and find the conflicts.  Git will have automatically added symbols like <<<< ==== >>>> to indicate where the conflicts are, so find these symbols.  Edit the file to incorporate both the changes you made and the changes the other person made (this may not be easy; contact the person who made the other changes if you're not sure).
-* Once you've done editing, remove the conflict symbols and save the file (and test that your new code works, if possible; if not, then test after the rebase is done).
+* Open each file under "Unmerged paths" to find which files are conflicted.  Then, you have a few options:
+    * a) Edit the file to resolve the conflict: Git will have automatically added symbols like <<<< ==== >>>> to indicate where the conflicts are, so find these symbols.  Edit the file to incorporate both the changes you made and the changes the other person made (this may not be easy; contact the person who made the other changes if you're not sure).  Once you've done editing, remove the conflict symbols and save the file (and test that your new code works, if possible; if not, then test after the rebase is done).
+    * b) Just drop your changes and accept the other person's version: `git checkout --theirs <path to file>`.
+    * c) Just drop the other person's changes and go with your version: `git checkout --ours <path to file>`.  Obviously, check with the other person if you're not sure.
 * When there are no more files under "Unmerged paths," run `git rebase --continue` to resume the rebase.  If more conflicts happen, then resolve them in the same way.
