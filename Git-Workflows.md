@@ -33,7 +33,7 @@ At any time, if you're not sure of the status of changed files, branches, etc., 
 
 * First, follow the procedure on Updating.  If you don't have any changes yet or you aren't working in another branch yet, then disregard those parts of the procedure.
 
-* Typically, it's a good idea to commit your work in a branch other than the master branch.  Working in a branch other than master makes it much easier to merge your changes with any upstream changes.  It's recommended to create a branch named after whatever you're working on, like "language-change-form".  Here's how to create that branch, and simultaneously switch to that branch to start work: `git checkout -b language-change-form`.
+* Typically, it's a good idea to commit your work in a branch other than the master branch.  Working in a branch other than master makes it much easier to merge your changes with origin/master changes from upstream.  It's recommended to create a branch named after whatever you're working on, like "language-change-form".  Here's how to create that branch, and simultaneously switch to that branch to start work: `git checkout -b language-change-form`.
 
 * Whenever you want to commit some changes, see the Committing procedure.
 
@@ -49,7 +49,7 @@ It's highly recommended to use an IDE (such as PyCharm) or a similar tool for co
 * To do the commit: `git commit -m "Commit message here"`
 * If you want to undo a commit, [[see here|http://stackoverflow.com/a/6866485]].
 
-In general, it's a good idea to commit early and often instead of saving up for one massive commit.  This makes it easier to merge your changes with any changes from the upstream.
+In general, it's a good idea to commit early and often instead of saving up for one massive commit.  This can make it easier to merge your changes with any changes from the upstream, particularly if there are any conflicts.
 
 
 
@@ -57,10 +57,10 @@ In general, it's a good idea to commit early and often instead of saving up for 
 
 * Check your status to make sure you don't have any indexed, uncommitted changes.  If you do, commit, stash, or revert those changes, whatever is applicable.
 
-* Follow the procedure on Updating, first.  You need to make sure you merge with any upstream changes (by someone else) first, before pushing your own changes.
+* Follow the procedure on Updating, first.  You need to make sure you merge with any upstream changes (by someone else) before pushing your own changes.
 
-* Now, suppose your changes have been committed to a branch called feature-2, and you ultimately want to push the changes to the remote master branch, origin/master.  You would first need to get your local master branch up to date with feature-2: `git checkout master` and then `git rebase feature-2`.
+* Now, say your changes have been committed to a branch called feature-2, and you ultimately want to push the changes to the remote master branch, origin/master.  You would first need to get your local master branch up to date with feature-2: `git checkout master` and then `git rebase feature-2`.
 
 * Now, your local master branch should have the changes you've made, and you can push them upstream: `git push origin master`
 
-* You can check that it succeeded by going on github.com and visiting the repository that you pushed to.
+* You can check that the push succeeded by going on github.com and visiting the repository that you pushed to.
