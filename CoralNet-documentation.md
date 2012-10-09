@@ -43,3 +43,13 @@ Django's _test_ management command, when run with no arguments, runs all unit te
 Thus, CoralNet has a custom management command, _mytest_, which runs only CoralNet's tests, not third-party apps' tests.  Run this management command with `python manage.py mytest`.  This is the recommended way to run regression tests for CoralNet.
 
 Our apps are defined in `settings.MY_INSTALLED_APPS`.  The _mytest_ command is a custom management command defined in lib/management/commands/mytest.py.
+
+### Writing unit tests
+
+When writing a new test class:
+
+* Inherit from lib.test_utils.ClientTest if the test will be using the [[test client|https://docs.djangoproject.com/en/dev/topics/testing/#module-django.test.client]].  This allows testing somewhat high-level web browser operations like requesting URLs and submitting forms.
+* Inherit from lib.test_utils.BaseTest if the test won't be using the test client.
+* If other functionality is needed:
+    * Write your own subclass of BaseTest or ClientTest. If you write your own setUp() or tearDown() methods, don't forget to call the parent class's setUp() or tearDown() as well.
+    * If you want to write pieces of functionality that can be combined into an arbitrary set of components, write test component classes.  These test components can be included in any test class by overriding the BaseTest class variable _extra_components_.  For an example of a test component class, see lib.test_utils.MediaTestComponent; for an example of a test class that uses test components, see images.tests.ImageProcessingTaskTest.
