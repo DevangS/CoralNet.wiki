@@ -2,6 +2,8 @@ This page is for notes about Django that are relevant to CoralNet development.  
 
 ## Unit Tests
 
+See "Unit tests" in the [[CoralNet documentation]] for additional CoralNet-specific info.
+
 Basic resources for Django unit tests:
 
 * [[Django docs|https://docs.djangoproject.com/en/1.4/topics/testing/]] - General info, how to write tests, how to run tests, Django-specific tools, Django-specific assert statements
@@ -18,5 +20,3 @@ Basic resources for Django unit tests:
 * `manage.py test` - Runs all tests of all apps in settings.INSTALLED_APPS, including third-party apps.  Note that running third-party apps' tests is mainly only done to confirm compatibility and correct installation of these apps.  In the normal workflow, it is typically only necessary to run tests for the apps we wrote.
     * Note: As of 2012 May 14, certain userena tests fail.  This appears to be a [[problem in userena's test code|https://github.com/bread-and-pepper/django-userena/issues/75]] instead of a problem related to CoralNet.
 * `manage.py test [appname[.classname[.methodname]]]` - Runs only tests of a specific app, or a specific test class, or a specific test method.  Examples: `manage.py test images`, `manage.py test images.ImageUploadTest`, `manage.py test images.ImageUploadTest.test_image_upload_success`
-
-Also see "Running unit tests" in the [[CoralNet documentation]].
