@@ -4,7 +4,7 @@ This page is for notes about Django that are relevant to CoralNet development.  
 
 See "Unit tests" in the [[CoralNet documentation]] for additional CoralNet-specific info.
 
-Basic resources for Django unit tests:
+### Basic resources
 
 * [[Django docs|https://docs.djangoproject.com/en/1.4/topics/testing/]] - General info, how to write tests, how to run tests, Django-specific tools, Django-specific assert statements
 * [[Python's unittest docs|http://docs.python.org/library/unittest.html]] - info about Python unit tests (not specific to Django or web frameworks), general unit test assert statements
@@ -23,3 +23,25 @@ Basic resources for Django unit tests:
 * If you use [[PyCharm|http://www.jetbrains.com/pycharm/]], you can do the equivalent of `manage.py test [appname[.classname[.methodname]]]` by right-clicking a test module, class, or method, and then selecting _Run 'Test: ...'_ in the context menu.
 
 Tip: If you're changing the project code, and you find that a test is failing when it didn't before, it can indicate either of two things: (1) You broke some functionality. (2) The functionality has changed and the test needs to be changed to reflect that.
+
+### Writing unit tests
+
+A test class inherits from [[unittest.TestCase|https://docs.djangoproject.com/en/dev/topics/testing/#testcase]] (or a subclass of it, like [[django.test.TestCase|https://docs.djangoproject.com/en/dev/topics/testing/#django.test.TestCase]], or BaseTest and ClientTest in lib/test_utils.py).
+
+A single test is a test method within a test class.  To specify a test class's test methods, either define a test suite for the class, or don't define a suite and simply prefix each test method's name with _test_.  [[Read here for more info|http://docs.python.org/library/unittest.html#organizing-test-code]].
+
+You can specify initial database data for tests by providing [[fixtures|https://docs.djangoproject.com/en/dev/topics/testing/#fixture-loading]].
+
+* When writing fixtures, try to avoid hard-coding object IDs: [[specify the pk field as null|http://stackoverflow.com/questions/1499898/django-create-fixtures-without-specifying-a-primary-key]] and use [[natural keys|https://docs.djangoproject.com/en/dev/topics/serialization/#natural-keys]].  This can't always be done, however; for example, IDs will need to be hard-coded for Users and Groups until [[this Django ticket|https://code.djangoproject.com/ticket/13914]] is accepted and incorporated into a Django release.
+* Watch out for [[circular foreign key references in MySQL's InnoDB|http://www.mail-archive.com/django-users@googlegroups.com/msg66968.html]], which is the database engine we use.
+* Fixtures can only specify initial database data, not initial files in the filesystem (like initial media, image processing files, etc.).  There is no scheme for specifying initial files yet.  However, we do have a directory for sample files that may be uploaded during tests: see settings.SAMPLE_UPLOADABLES_ROOT.
+
+When writing a new test class:
+
+* Inherit from lib.test_utils.ClientTest if the test will be using the [[test client|https://docs.djangoproject.com/en/dev/topics/testing/#module-django.test.client]].  This allows testing somewhat high-level web browser operations like requesting URLs and submitting forms.
+* Inherit from lib.test_utils.BaseTest if the test won't be using the test client.
+* If other functionality is needed:
+    * Write your own subclass of BaseTest or ClientTest. If you write your own setUp() or tearDown() methods, don't forget to call the parent class's setUp() or tearDown() as well.
+    * If you want to write pieces of functionality that can be combined into an arbitrary set of components, write test component classes.  These test components can be included in any test class by overriding the BaseTest class variable _extra_components_.  For an example of a test component class, see lib.test_utils.MediaTestComponent; for an example of a test class that uses test components, see images.tests.ImageProcessingTaskTest.
+
+Tip: Maintain meaningful names for test classes and methods, and whenever possible, maintain large numbers of small test methods instead of small numbers of large test methods.  That way, if a test fails, it's easier to tell what kind of test failed.
