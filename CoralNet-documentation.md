@@ -26,13 +26,20 @@ Each developer needs to make sure that their own settings_2.py has all the neces
 
 ## Unit tests
 
+See "Unit tests" in the [[Django notes]] for some basic info.
+
 ### Test locations
 All CoralNet unit tests are in tests.py files under each app, as of 2012 October 8.
 
-### Requirements to run tests
+### Requirements
 * As noted on the [[Setup page|Setup]], "Python utilities and packages," you need to install PyYAML.  The [[fixtures|https://docs.djangoproject.com/en/dev/topics/testing/#fixture-loading]] we use in tests are written in YAML; compared to JSON or XML, YAML eases the process of writing fixtures by hand.  However, Python itself doesn't have a built-in YAML parser, so PyYAML is needed to be able to load these YAML fixtures.
 * As noted on the [[Setup page|Setup]], "Final setup steps for Django," you may need to create the directories TEST_MEDIA_ROOT and TEST_PROCESSING_ROOT, as well as their sub-directories.
 * Set the setting SOUTH_TESTS_MIGRATE to an appropriate value.  Typically, you'll want to set it to False to greatly speed up unit test running; but if you also want to test that the South migrations are correct, then set it to True.
 
 ### Running unit tests
-* Django's _test_ management command, when run with no arguments, runs all unit tests from all installed apps, including third-party ones.  However, running third-party apps' tests is usually not necessary; it is mainly only done to confirm compatibility and correct installation of these apps.  Thus, CoralNet has a custom management command, _mytest_, which runs only CoralNet's tests, not third-party apps' tests.  Run this management command with `python manage.py mytest`.
+
+Django's _test_ management command, when run with no arguments, runs all unit tests from all installed apps, including third-party ones.  However, running third-party apps' tests is usually not necessary; it is mainly only done to confirm compatibility and correct installation of these apps.
+
+Thus, CoralNet has a custom management command, _mytest_, which runs only CoralNet's tests, not third-party apps' tests.  Run this management command with `python manage.py mytest`.  This is the recommended way to run regression tests for CoralNet.
+
+Our apps are defined in `settings.MY_INSTALLED_APPS`.  The _mytest_ command is a custom management command defined in lib/management/commands/mytest.py.
