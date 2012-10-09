@@ -29,7 +29,7 @@ Each developer needs to make sure that their own settings_2.py has all the neces
 See "Unit tests" in the [[Django notes]] for some basic info.
 
 ### Test locations
-All CoralNet unit tests are in tests.py files under each app, as of 2012 October 8.
+As of 2012 October 8: All CoralNet unit tests are in tests.py files under each app.  lib/tests.py is for tests that don't pertain to a particular app.
 
 ### Requirements
 * As noted on the [[Setup page|Setup]], "Python utilities and packages," you need to install PyYAML.  The [[fixtures|https://docs.djangoproject.com/en/dev/topics/testing/#fixture-loading]] we use in tests are written in YAML; compared to JSON or XML, YAML eases the process of writing fixtures by hand.  However, Python itself doesn't have a built-in YAML parser, so PyYAML is needed to be able to load these YAML fixtures.
