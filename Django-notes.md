@@ -1,1 +1,22 @@
-This page is for notes about Django that are relevant to CoralNet development.  This page isn't meant to be a re-wording of the entire [[Django documentation|https://docs.djangoproject.com/en/1.4/]]; its main purpose is to emphasize certain CoralNet-relevant points that may not be readily obvious or memorable from skimming the Django docs.  However, in theory, a Django expert could skip this page entirely and just read the [[CoralNet documentation|CoralNet developer documentation]].
+This page is for notes about Django that are relevant to CoralNet development.  This page isn't meant to be a re-wording of the entire [[Django documentation|https://docs.djangoproject.com/en/1.4/]]; its main purpose is to emphasize certain CoralNet-relevant points while offering some additional tips and links.  However, in theory, a Django expert could skip this page entirely and just read the [[CoralNet documentation|CoralNet developer documentation]].
+
+## Unit Tests
+
+Basic resources for Django unit tests:
+
+* [[Django docs|https://docs.djangoproject.com/en/1.4/topics/testing/]] - General info, how to write tests, how to run tests, Django-specific tools, Django-specific assert statements
+* [[Python's unittest docs|http://docs.python.org/library/unittest.html]] - info about Python unit tests (not specific to Django or web frameworks), general unit test assert statements
+* Sample advice on what kind of functionality should be tested: [[1|http://stackoverflow.com/questions/465065/writing-unit-tests-in-django-python]] [[2|http://stackoverflow.com/questions/2188551/writing-good-tests-for-django-applications]]
+
+### Requirements
+
+* Ensure that the Django MySQL user has all privileges on the test database.  For more info, see the [[Setup page|Setup]], under "Create a database and a user".
+* By default, [[settings.DEBUG is set to False for unit tests|https://docs.djangoproject.com/en/1.4/topics/testing/#other-test-conditions]], even if our settings file specifies it as True.  Thus, if you haven't already done so, you should make sure your development copy can run the server with settings.DEBUG == False.  This includes making sure static files are collected at settings.STATIC_ROOT; if this is not done, then running any test that uses the [[Test Client|https://docs.djangoproject.com/en/dev/topics/testing/#module-django.test.client]] may result in static-file-related errors (such as `The system cannot find the path specified: u'css/master.css'`).
+
+### Running unit tests
+
+* `manage.py test` - Runs all tests of all apps in settings.INSTALLED_APPS, including third-party apps.  Note that running third-party apps' tests is mainly only done to confirm compatibility and correct installation of these apps.  In the normal workflow, it is typically only necessary to run tests for the apps we wrote.
+    * Note: As of 2012 May 14, certain userena tests fail.  This appears to be a [[problem in userena's test code|https://github.com/bread-and-pepper/django-userena/issues/75]] instead of a problem related to CoralNet.
+* `manage.py test [appname[.classname[.methodname]]]` - Runs only tests of a specific app, or a specific test class, or a specific test method.  Examples: `manage.py test images`, `manage.py test images.ImageUploadTest`, `manage.py test images.ImageUploadTest.test_image_upload_success`
+
+Also see "Running unit tests" in the [[CoralNet documentation]].
