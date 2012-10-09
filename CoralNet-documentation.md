@@ -33,8 +33,18 @@ As of 2012 October 8: All CoralNet unit tests are in tests.py files under each a
 
 ### Requirements
 * As noted on the [[Setup page|Setup]], "Python utilities and packages," you need to install PyYAML.  The [[fixtures|https://docs.djangoproject.com/en/dev/topics/testing/#fixture-loading]] we use in tests are written in YAML; compared to JSON or XML, YAML eases the process of writing fixtures by hand.  However, Python itself doesn't have a built-in YAML parser, so PyYAML is needed to be able to load these YAML fixtures.
-* As noted on the [[Setup page|Setup]], "Final setup steps for Django," you may need to create the directories TEST_MEDIA_ROOT and TEST_PROCESSING_ROOT, as well as their sub-directories.
+* settings.TEST_MEDIA_ROOT and TEST_PROCESSING_ROOT:
+    * TEST_MEDIA_ROOT is the directory that will act as MEDIA_ROOT (the location where uploaded files are placed) during media-related unit tests.  TEST_MEDIA_ROOT must be different from the normal MEDIA_ROOT.  It is recommended to have TEST_MEDIA_ROOT located outside of your Git repository directory, because it will never be committed to Git.
+        * The same goes for TEST_PROCESSING_ROOT; it's the PROCESSING_ROOT that's used during unit tests.
+    * As noted on the [[Setup page|Setup]], "Final setup steps for Django," you may need to create these test directories and their relevant sub-directories.
+    * These directories and sub-directories must not contain any files at the start of the test, or an exception will be raised.  See "Safety note" below for more info.
 * Set the setting SOUTH_TESTS_MIGRATE to an appropriate value.  Typically, you'll want to set it to False to greatly speed up unit test running; but if you also want to test that the South migrations are correct, then set it to True.
+
+### Safety note
+
+To ensure that accidental file loss cannot occur from setting TEST_MEDIA_ROOT to the wrong directory, the following sanity checks are automatically made for each test: (1) before the test starts, the test aborts if TEST_MEDIA_ROOT has files in it; (2) during post-testing file cleanup, if TEST_MEDIA_ROOT has any files that were apparently created before the test started, those files are not deleted and an error is raised.
+
+The same goes for TEST_PROCESSING_ROOT.
 
 ### Running unit tests
 
