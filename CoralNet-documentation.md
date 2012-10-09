@@ -46,6 +46,8 @@ Our apps are defined in `settings.MY_INSTALLED_APPS`.  The _mytest_ command is a
 
 ### Writing unit tests
 
+Use the settings.SAMPLE_UPLOADABLES directory to store files that will be uploaded during unit tests.
+
 When writing a new test class:
 
 * Inherit from lib.test_utils.ClientTest if the test will be using the [[test client|https://docs.djangoproject.com/en/dev/topics/testing/#module-django.test.client]].  This allows testing somewhat high-level web browser operations like requesting URLs and submitting forms.
