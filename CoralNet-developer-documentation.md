@@ -20,7 +20,7 @@ All CoralNet unit tests are in tests.py files under each app, as of 2012 October
 
 ### Requirements to run tests
 * As noted on the [[Setup page|Setup]], "Python utilities and packages," you need to install PyYAML.  The [[fixtures|https://docs.djangoproject.com/en/dev/topics/testing/#fixture-loading]] we use in tests are written in YAML; compared to JSON or XML, YAML eases the process of writing fixtures by hand.  However, Python itself doesn't have a built-in YAML parser, so PyYAML is needed to be able to load these YAML fixtures.
-* As noted on the [[Setup page|Setup]], "Final Setup Steps," you may need to create the directories TEST_MEDIA_ROOT and TEST_PROCESSING_ROOT, as well as their sub-directories.
+* As noted on the [[Setup page|Setup]], "Final setup steps for Django," you may need to create the directories TEST_MEDIA_ROOT and TEST_PROCESSING_ROOT, as well as their sub-directories.
 * Set the setting SOUTH_TESTS_MIGRATE to an appropriate value.  Typically, you'll want to set it to False to greatly speed up unit test running; but if you also want to test that the South migrations are correct, then set it to True.
 
 ### Running unit tests
