@@ -1,3 +1,5 @@
+This page is for information on the CoralNet codebase that developers need to know.
+
 ## Maintenance notice
 
 When a developer is updating the server code, manually changing something in the database, or simply restarting the server, it's highly recommended to put a notice on the site saying that the site is under maintenance.  That way, users get the message that they should pause their work (or continue at their own risk) until the site is no longer under maintenance.
