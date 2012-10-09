@@ -38,7 +38,7 @@ As of 2012 October 8: All CoralNet unit tests are in tests.py files under each a
         * The same goes for TEST_PROCESSING_ROOT; it's the PROCESSING_ROOT that's used during unit tests.
     * As noted on the [[Setup page|Setup]], "Final setup steps for Django," you may need to create these test directories and their relevant sub-directories.
     * These directories and sub-directories must not contain any files at the start of the test, or an exception will be raised.  See "Safety note" below for more info.
-* Set the setting SOUTH_TESTS_MIGRATE to an appropriate value.  Typically, you'll want to set it to False to greatly speed up unit test running; but if you also want to test that the South migrations are correct, then set it to True.
+* Set settings.SOUTH_TESTS_MIGRATE to an appropriate value.  If True, then all [[South|http://south.aeracode.org/docs/]] migrations are run when preparing the [[test database|https://docs.djangoproject.com/en/dev/topics/testing/#the-test-database]] (which is built before running any unit tests).  If False, then the test database is built with the default [[syncdb|https://docs.djangoproject.com/en/dev/ref/django-admin/#syncdb]] behavior instead of with South migrations.  False is recommended because it's much faster to not run the migrations.  The only drawback of using False is that it may miss out on important data that certain migrations add (such as the Imported and Robot users), but our [[initial_data|https://docs.djangoproject.com/en/dev/howto/initial-data/#automatically-loading-initial-data-fixtures]] fixture (lib/fixtures/initial_data.yaml) should eliminate this potential problem.
 
 ### Safety note
 
