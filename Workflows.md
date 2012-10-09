@@ -6,7 +6,7 @@ See the page on [[Git Workflows]].
 Requirements before proceeding:
 * You will need a user account on your production server.
 * You may need to use _sudo_ to have permission to run certain commands.  For example, if `apachectl start` yields a "permission denied" error, then `sudo apachectl start` might work.  To use sudo, you have to be added as a sudoer on the server.
-    * Using sudo on git commands is [[generally a bad idea|https://help.github.com/articles/error-permission-denied-publickey]].  See the below requirements to set up Git permissions with your production server username.
+    * Using sudo on git commands, however, is [[generally a bad idea|https://help.github.com/articles/error-permission-denied-publickey]].  See the below requirements to set up Git permissions with your production server username.
 * To use Git on the production server, you must have a Git credential helper or SSH key set up on the production server.  See [[GitHub's guide|https://help.github.com/articles/set-up-git]] for more info (make sure to select the server's operating system at the top of the page).
 * You will need write permission for the directories in the Git repository.  To ensure that all project collaborators can write to the directories, you should make sure all of these directories have g+w (group write) permission and are under a group which all project collaborators are part of.  Suppose your group is called _coralnet-admin_.  Then you would run `sudo chgrp -R coralnet-admin <path to project root>` and `sudo chmod -R g+w CoralNet`.
 
