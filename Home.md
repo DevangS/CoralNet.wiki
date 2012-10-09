@@ -1,6 +1,6 @@
 ## CoralNet information
 
-* [[CoralNet Documentation (for developers)|CoralNet documentation]]
+* [[CoralNet Documentation|CoralNet documentation]] (for developers)
 * [[CoralNet User Guide|User Guide]] (for website users)
 
 ## Other information for developers
