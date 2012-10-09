@@ -26,6 +26,17 @@ Now, whenever you need to update code on the production server, you'd do the fol
 
 ## Resolving an internal server error
 
+Almost always, when you need to resolve an internal server error, you'll need to know the error traceback.
+* Sentry logs errors and their tracebacks, so if an error occurred, check the Sentry client, which is at <URL to website index>/sentry .  Log in as a site admin, using the same username and password as an admin account on the website.
+* Occasionally, there will be an error that Sentry cannot log, or an error that prevents the Sentry client from being reachable.  In that case, you'll need to check the Apache error log.  The Apache error log location is configured with the ErrorLog directive, and this directive's value should be in one of the Apache configuration files (ending in .conf).
+
+Special cases:
+* If an internal server error is only occurring on the production server (not on any development machines), and/or intermittently occurring, then it's possible that someone forgot to do step 3 in "Updating code on the production server".  Try restarting Apache (`apachectl restart`) and see if that stops the error from happening again.
+
 ## Running South migrations
 
+TODO
+
 ## Creating South migrations
+
+TODO
