@@ -34,14 +34,6 @@ You can specify initial database data for tests by providing [[fixtures|https://
 
 * When writing fixtures, try to avoid hard-coding object IDs: [[specify the pk field as null|http://stackoverflow.com/questions/1499898/django-create-fixtures-without-specifying-a-primary-key]] and use [[natural keys|https://docs.djangoproject.com/en/dev/topics/serialization/#natural-keys]].  This can't always be done, however; for example, IDs will need to be hard-coded for Users and Groups until [[this Django ticket|https://code.djangoproject.com/ticket/13914]] is accepted and incorporated into a Django release.
 * Watch out for [[circular foreign key references in MySQL's InnoDB|http://www.mail-archive.com/django-users@googlegroups.com/msg66968.html]], which is the database engine we use.
-* Fixtures can only specify initial database data, not initial files in the filesystem (like initial media, image processing files, etc.).  There is no scheme for specifying initial files yet.  However, we do have a directory for sample files that may be uploaded during tests: see settings.SAMPLE_UPLOADABLES_ROOT.
-
-When writing a new test class:
-
-* Inherit from lib.test_utils.ClientTest if the test will be using the [[test client|https://docs.djangoproject.com/en/dev/topics/testing/#module-django.test.client]].  This allows testing somewhat high-level web browser operations like requesting URLs and submitting forms.
-* Inherit from lib.test_utils.BaseTest if the test won't be using the test client.
-* If other functionality is needed:
-    * Write your own subclass of BaseTest or ClientTest. If you write your own setUp() or tearDown() methods, don't forget to call the parent class's setUp() or tearDown() as well.
-    * If you want to write pieces of functionality that can be combined into an arbitrary set of components, write test component classes.  These test components can be included in any test class by overriding the BaseTest class variable _extra_components_.  For an example of a test component class, see lib.test_utils.MediaTestComponent; for an example of a test class that uses test components, see images.tests.ImageProcessingTaskTest.
+* Fixtures can only specify initial database data, not initial files in the filesystem (like initial media, image processing files, etc.).  There is no scheme for specifying initial files.  (However, CoralNet has a directory for sample files that may be uploaded during tests: settings.SAMPLE_UPLOADABLES_ROOT.)
 
 Tip: Maintain meaningful names for test classes and methods, and whenever possible, maintain large numbers of small test methods instead of small numbers of large test methods.  That way, if a test fails, it's easier to tell what kind of test failed.
