@@ -64,3 +64,14 @@ In general, it's a good idea to commit early and often instead of saving up for 
 * Now, your local master branch should have the changes you've made, and you can push them upstream: `git push origin master`
 
 * You can check that the push succeeded by going on github.com and visiting the repository that you pushed to.
+
+
+
+### Handling Conflicts
+
+When you do a rebase to merge changes you made with changes someone else made, and the changes are in the same files, a conflict may occur.  Git will tell you if there are conflicts during the rebase.  Then, to resolve the conflicts:
+
+* Run a `git status` and see what's under "Unmerged paths."
+* Open each file under "Unmerged paths" and find the conflicts.  Git will have automatically added symbols like <<<< ==== >>>> to indicate where the conflicts are, so find these symbols.  Edit the file to incorporate both the changes you made and the changes the other person made (this may not be easy; contact the person who made the other changes if you're not sure).
+* Once you've done editing, remove the conflict symbols and save the file (and test that your new code works, if possible; if not, then test after the rebase is done).
+* When there are no more files under "Unmerged paths," run `git rebase --continue` to resume the rebase.  If more conflicts happen, then resolve them in the same way.
