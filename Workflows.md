@@ -1,4 +1,4 @@
-## Git Workflows
+## Git workflows
 See the page on [[Git Workflows]].
 
 ## Updating code on the production server
