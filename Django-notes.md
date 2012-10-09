@@ -1,4 +1,4 @@
-This page is for notes about Django that are relevant to CoralNet development.  This page isn't meant to be a re-wording of the entire [[Django documentation|https://docs.djangoproject.com/en/1.4/]]; its main purpose is to emphasize certain CoralNet-relevant points while offering some additional tips and links.  However, in theory, a Django expert could skip this page entirely and just read the [[CoralNet documentation|CoralNet developer documentation]].
+This page is for notes about Django that are relevant to CoralNet development.  This page isn't meant to be a re-wording of the entire [[Django documentation|https://docs.djangoproject.com/en/1.4/]]; its main purpose is to emphasize certain CoralNet-relevant points while offering some additional tips and links.  However, in theory, a Django expert could skip this page entirely and just read the [[CoralNet documentation|CoralNet documentation]].
 
 ## Unit Tests
 
