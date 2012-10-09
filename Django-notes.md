@@ -1,6 +1,38 @@
 This page is for notes about Django that are relevant to CoralNet development.  This page isn't meant to be a re-wording of the entire [[Django documentation|https://docs.djangoproject.com/en/1.4/]]; its main purpose is to emphasize certain CoralNet-relevant points while offering some additional tips and links.  However, in theory, a Django expert could skip this page entirely and just read the [[CoralNet documentation|CoralNet documentation]].
 
-## Unit Tests
+## Media and static files
+
+General info: [[media|https://docs.djangoproject.com/en/1.4/topics/files/]], [[static files|https://docs.djangoproject.com/en/1.4/howto/static-files/]]
+
+### Media
+
+_Media_ can be a very general and confusing term.  Here, we'll discuss only the kind of media that MEDIA_ROOT and MEDIA_URL refer to.
+
+Media are user-uploaded files (such as images) or files that are generated from user-uploaded files (such as image thumbnails).  In general, if you have a development copy and a production copy of a website, the media are going to differ between the two.  This is how media differ from source code files and static files.
+
+Media should be uploaded or generated in the settings.MEDIA_ROOT directory.  Since media are never going to be committed to the Git repository, settings.MEDIA_ROOT may be located outside of the repository (but it currently isn't in CoralNet, as of 2012 Oct 9).
+
+### Static Files
+
+_Static files_ are files that:
+* Are loaded directly in the user's web browser (unlike server-side code, such as the Python .py files).
+* Remain the same between development and production copies (unlike media).
+
+This includes CSS (Cascading Style Sheet) files, JS (JavaScript) files, and image files used for the site design, icons, etc.
+
+Static files can be put in either of two places:
+* The /static subdirectory of any of our installed apps.
+* Any directory listed in settings.STATICFILES_DIRS (this is mainly used for static files that aren't tied to a particular app).
+
+In order to actually serve static files to users, the static files need to be collected (i.e. copied over) to one place first.  This is done differently depending on the value of settings.DEBUG.
+* DEBUG == True: static files are automagically collected and served.
+* DEBUG == False: static files must be manually collected in one place.  To do this, first set settings.STATIC_ROOT to the directory where you want to collect the static files (this directory can be outside of the repository).  Then run the command `python manage.py collectstatic` to collect the static files in STATIC_ROOT.  You must do this again every time a static file is updated or added.
+
+(TODO: Information about preventing caching of static files)
+
+
+
+## Unit tests
 
 See "Unit tests" in the [[CoralNet documentation]] for additional CoralNet-specific info.
 
