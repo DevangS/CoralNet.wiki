@@ -123,7 +123,7 @@ Wingware, Komodo IDE, Aptana Studio, PyScripter
 Komodo Edit, Notepad++, JEdit, Vim, Emacs, Sublime Text
 * Just make sure you have these configured so that Python indentation isn't a chore.  Python doesn't like tab characters, and standard indentation is 4 spaces per indent.  [[Here|http://www.vex.net/~x/python_and_vim.html]] is an example of a possible Vim setup for working with Python.
 
-## Final Setup Steps for Django
+## Final setup steps for Django
 
 ### Required files that aren't in the Git repository
 The following files aren't in the Git repository, but must be created on each machine running CoralNet:
