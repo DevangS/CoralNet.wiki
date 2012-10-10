@@ -1,9 +1,9 @@
 This page is for information on the CoralNet codebase that developers need to know.  It only contains information specific to CoralNet; information general to Django can be found in the [[Django notes]] page.
 
 __Contents__
-* [[Maintenance notice|CoralNet documentation#maintenance]]
-* [[Settings files|CoralNet documentation#settings]]
-* [[Unit tests|CoralNet documentation#tests]]
+* [[Maintenance notice|CoralNet documentation#wiki-maintenance]]
+* [[Settings files|CoralNet documentation#wiki-settings]]
+* [[Unit tests|CoralNet documentation#wiki-tests]]
 
 <a name="maintenance"></a>
 ## Maintenance notice
