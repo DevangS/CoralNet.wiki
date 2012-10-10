@@ -1,5 +1,10 @@
 This page is for notes about Django that are relevant to CoralNet development.  This page isn't meant to be a re-wording of the entire [[Django documentation|https://docs.djangoproject.com/en/1.4/]]; its main purpose is to emphasize certain CoralNet-relevant points while offering some additional tips and links.  However, in theory, a Django expert could skip this page entirely and just read the [[CoralNet documentation|CoralNet documentation]].
 
+__Contents__
+* [[Media and static files|Django-notes#wiki-media-static]]
+* [[Unit tests|Django-notes#wiki-tests]]
+
+<a name="media-static"></a>
 ## Media and static files
 
 General info: [[media|https://docs.djangoproject.com/en/1.4/topics/files/]], [[static files|https://docs.djangoproject.com/en/1.4/howto/static-files/]]
@@ -31,7 +36,7 @@ In order to actually serve static files to users, the static files need to be co
 (TODO: Information about preventing caching of static files)
 
 
-
+<a name="tests"></a>
 ## Unit tests
 
 See "Unit tests" in the [[CoralNet documentation]] for additional CoralNet-specific info.
