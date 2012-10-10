@@ -156,7 +156,7 @@ The following files aren't in the Git repository, but must be created on each ma
 ### Collecting static files
 From the project root directory, run `python manage.py collectstatic` and reply 'yes' to the prompt.  This will collect static files (CSS, Javascript, etc.) to the STATIC_ROOT directory.  When DEBUG is False (this includes all runs of unit tests), static files must be collected to this directory in order to be served to the web browser.
 
-For more info, see "Media and static files" in [[Django notes]].
+For more info, see [[Django notes - Media and static files|Django-notes#wiki-media-static]].
 
 ### Running
 
@@ -166,7 +166,7 @@ Try running the server.
 * Visit various other pages using the links on the website.
 
 Try running some unit tests.
-* For more info, see "Running unit tests" in [[Django notes]].
+* For more info, see [[Django notes - Running unit tests|Django notes#wiki-tests]].
 
 <a name="celery"></a>
 ## Celery
