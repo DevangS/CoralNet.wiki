@@ -1,6 +1,16 @@
+__Contents__
+
+* [[Git workflows|Workflows#wiki-git]]
+* [[Updating code on the production server|Workflows#wiki-updating-production]]
+* [[Resolving an internal server error|Workflows#wiki-server-error]]
+* [[Running South migrations|Workflows#wiki-running-south]]
+* [[Creating South migrations|Workflows#wiki-creating-south]]
+
+<a name="git"></a>
 ## Git workflows
 See the page on [[Git Workflows]].
 
+<a name="updating-production"></a>
 ## Updating code on the production server
 
 Requirements before proceeding:
@@ -24,6 +34,7 @@ Now, whenever you need to update code on the production server, you'd do the fol
 10. Take down the maintenance message.
 
 
+<a name="server-error"></a>
 ## Resolving an internal server error
 
 Almost always, when you need to resolve an internal server error, you'll need to know the error traceback.
@@ -33,10 +44,12 @@ Almost always, when you need to resolve an internal server error, you'll need to
 Special cases:
 * If an internal server error is only occurring on the production server (not on any development machines), and/or intermittently occurring, then it's possible that someone forgot to do step 3 in "Updating code on the production server".  Try restarting Apache (`apachectl restart`) and see if that stops the error from happening again.
 
+<a name="running-south"></a>
 ## Running South migrations
 
 TODO
 
+<a name="creating-south"></a>
 ## Creating South migrations
 
 TODO
