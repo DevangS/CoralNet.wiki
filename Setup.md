@@ -5,7 +5,7 @@ __Contents__
 * [[MySQL|Setup#wiki-mysql]]
 * [[Python|Setup#wiki-python]]
 * [[Python utilities and packages|Setup#wiki-python-packages]]
-* [[Development environment|Setup#environment]]
+* [[Development environment|Setup#wiki-environment]]
 * [[Final setup steps for Django|Setup#wiki-final-django]]
 
 <a name="git"></a>
