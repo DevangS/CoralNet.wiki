@@ -117,7 +117,7 @@ Here are some recommended programs to use for Django coding.
 [[Get it here.|http://www.jetbrains.com/pycharm/]]
 
 It's not freeware (although you can get a 30-day free trial to try it out).  [[See here|http://www.jetbrains.com/pycharm/buy/index.jsp]] for licensing options.  In particular:
-* If you're a student, you may be able to apply for a Classroom License for free, or an Academic License for $29.
+* If you're a student, you may be able to apply for a Classroom License for free, or an Academic License for $29.  Or, check your school's computing services (or similar) to see if they already have a PyCharm license available for students to use.
 * You could just get a Personal License for $99.
 * As of 2012 October 5, we're not sure if CoralNet developers could get a free Open Source License, but it's something we should look into later.
 
