@@ -1,5 +1,14 @@
 This page is about setting up your own machine to develop and run the CoralNet project (or a fork of the project).
 
+__Contents__
+* [[Git and GitHub|Setup#wiki-git]]
+* [[MySQL|Setup#wiki-mysql]]
+* [[Python|Setup#wiki-python]]
+* [[Python utilities and packages|Setup#wiki-python-packages]]
+* [[Development environment|Setup#environment]]
+* [[Final setup steps for Django|Setup#wiki-final-django]]
+
+<a name="git"></a>
 ## Git and GitHub
 
 ### Setting up Git and GitHub
@@ -17,6 +26,7 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
 
 * Run a `git clone` command on the repository you're going to work on.  For example, for the main CoralNet project, it's `git clone https://github.com/DevangS/CoralNet.git`.
 
+<a name="mysql"></a>
 ## MySQL
 
 [[Setup guide on the MySQL site|http://dev.mysql.com/doc/refman/5.1/en/installing.html]]
@@ -42,6 +52,7 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 * Give that user permission to do anything with the database: `GRANT ALL ON coralnet.* TO 'usernamehere'@'localhost';`
 * When running Django unit tests, a separate test database is created, used for the duration of the test, and then destroyed after tests are finished.  That test database has the same name as your main database, except it's prefixed with "test_".  You'll want to grant permission to do anything with this test database, too: `GRANT ALL ON test_coralnet.* TO 'usernamehere'@'localhost';`
 
+<a name="python"></a>
 ## Python
 
 [[Install Python|http://www.python.org/getit/]]
@@ -51,6 +62,7 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 * Note that you may have multiple versions of Python on the same machine without problems.  For example, on Windows you can have `C:\Python26` and `C:\Python27` side by side, or perhaps `usr/lib/python27` and `usr/lib/python33` on Linux.  Just be sure to set your system path so that when you call `python`, `easy_install`, `pip`, etc., you're actually referring to the Python installation that you think you are.
 * For Windows, if your have a 32-bit machine, get 32-bit Python.  If you have a 64-bit machine, it's recommended to still get 32-bit Python.  64 bit is workable, but [[can make things tricky|http://tech.valgog.com/2010/01/after-installing-64-bit-windows-7-at.html]]; also, certain Python utilities like PyYAML don't seem to have 64-bit Windows binaries.
 
+<a name="python-packages"></a>
 ## Python utilities and packages
 
 ### Utilities to download and install
@@ -95,6 +107,7 @@ Notes:
 * Many of the above packages will also auto-install other packages as dependencies, particularly django-sentry.
 * On Windows, if you get an error saying "Unable to find vcvarsall.bat", try [[this workaround|http://stackoverflow.com/a/5051281/859858]]. (Yes, unfortunately, it requires installing MinGW if you don't have it already.)
 
+<a name="environment"></a>
 ## Development Environment
 
 Here are some recommended programs to use for Django coding.
@@ -123,6 +136,7 @@ Wingware, Komodo IDE, Aptana Studio, PyScripter
 Komodo Edit, Notepad++, JEdit, Vim, Emacs, Sublime Text
 * Just make sure you have these configured so that Python indentation isn't a chore.  Python doesn't like tab characters, and standard indentation is 4 spaces per indent.  [[Here|http://www.vex.net/~x/python_and_vim.html]] is an example of a possible Vim setup for working with Python.
 
+<a name="final-django"></a>
 ## Final setup steps for Django
 
 ### Required files that aren't in the Git repository
