@@ -1,5 +1,11 @@
 This page is for information on the CoralNet codebase that developers need to know.  It only contains information specific to CoralNet; information general to Django can be found in the [[Django notes]] page.
 
+__Contents__
+* [[Maintenance notice|CoralNet documentation#maintenance]]
+* [[Settings files|CoralNet documentation#settings]]
+* [[Unit tests|CoralNet documentation#tests]]
+
+<a name="maintenance"></a>
 ## Maintenance notice
 
 When a developer is updating the server code, manually changing something in the database, or simply restarting the server, it's highly recommended to put a notice on the site saying that the site is under maintenance.  That way, users get the message that they should pause their work (or continue at their own risk) until the site is no longer under maintenance.
@@ -15,6 +21,7 @@ Then, once maintenance time has begun, start your maintenance work.
 
 Once you've finished your maintenance work, take down the maintenance notice by commenting out the `set_maintenance_time` line.
 
+<a name="settings"></a>
 ## Settings files
 
 A Django project gets its settings from settings.py. However, we've split up our settings into two files: settings.py, and settings_2.py (which settings.py imports from).
@@ -24,6 +31,7 @@ A Django project gets its settings from settings.py. However, we've split up our
 
 Each developer needs to make sure that their own settings_2.py has all the necessary settings in it. The settings that settings_2.py should have are listed in settings_2_example.py. settings_2_example.py isn't used by any Django module; it's there for developers' reference. If you add a setting that needs to go in settings_2.py, please update settings_2_example.py accordingly for others' reference.
 
+<a name="tests"></a>
 ## Unit tests
 
 See "Unit tests" in the [[Django notes]] for some basic info.
