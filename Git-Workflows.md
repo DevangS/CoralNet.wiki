@@ -1,7 +1,15 @@
 The procedures/workflows on this page are merely suggested workflows for working with Git; there are many different Git workflows that are popular, so feel free to use whatever kind of workflow you like.  Also, most of these workflows talk about working with Git from a command line interface.  However, graphical user interfaces (such as the GitHub native app, or Git GUI) can accomplish mostly the same things.
 
+__Contents__
+* [[Checking status|Git-workflows#wiki-status]]
+* [[Updating your local repository|Git-workflows#wiki-updating]]
+* [[Starting work on the code|Git-workflows#wiki-starting]]
+* [[Committing|Git-workflows#wiki-committing]]
+* [[Pushing|Git-workflows#wiki-pushing]]
+* [[Handling conflicts|Git-workflows#wiki-conflicts|]]
 
 
+<a name="status"></a>
 ## Checking status
 
 At any time, if you're not sure of the status of changed files, branches, etc., you can and should check the status of things with the following commands:
@@ -9,7 +17,7 @@ At any time, if you're not sure of the status of changed files, branches, etc., 
 * `gitk`
 
 
-
+<a name="updating"></a>
 ## Updating your local repository
 
 * Update _origin_, which is your local copy of the remote/upstream repo: `git fetch origin`.  If you get any output on this command, then there's something new from the upstream master branch, and you should proceed with the rest of these steps.
@@ -28,7 +36,7 @@ At any time, if you're not sure of the status of changed files, branches, etc., 
     * Get those changes back: `git stash pop`
     
     
-    
+<a name="starting"></a>
 ## Starting work on the code
 
 * First, follow the procedure on Updating.  If you don't have any changes yet or you aren't working in another branch yet, then disregard those parts of the procedure.
@@ -38,7 +46,7 @@ At any time, if you're not sure of the status of changed files, branches, etc., 
 * Whenever you want to commit some changes, see the Committing procedure.
 
 
-
+<a name="committing"></a>
 ## Committing
 
 It's highly recommended to use an IDE (such as PyCharm) or a similar tool for committing changes.  It will make reviewing changes much easier.  However, you can also commit via git commands:
@@ -52,7 +60,7 @@ It's highly recommended to use an IDE (such as PyCharm) or a similar tool for co
 In general, it's a good idea to commit early and often instead of saving up for one massive commit.  This can make it easier to merge your changes with any changes from the upstream, particularly if there are any conflicts.
 
 
-
+<a name="pushing"></a>
 ## Pushing
 
 * Check your status to make sure you don't have any indexed, uncommitted changes.  If you do, commit, stash, or revert those changes, whatever is applicable.
@@ -66,7 +74,7 @@ In general, it's a good idea to commit early and often instead of saving up for 
 * You can check that the push succeeded by going on github.com and visiting the repository that you pushed to.
 
 
-
+<a name="conflicts"></a>
 ## Handling Conflicts
 
 When you do a rebase to merge changes you made with changes someone else made, and the changes are in the same files, a conflict may occur.  Git will tell you if there are conflicts during the rebase.  Then, to resolve the conflicts:
