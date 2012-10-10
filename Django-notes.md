@@ -39,7 +39,7 @@ In order to actually serve static files to users, the static files need to be co
 <a name="tests"></a>
 ## Unit tests
 
-See "Unit tests" in the [[CoralNet documentation]] for additional CoralNet-specific info.
+See [[CoralNet documentation - Unit tests|Coralnet-documentation#wiki-tests]] for additional CoralNet-specific info.
 
 ### Basic resources
 
@@ -49,7 +49,7 @@ See "Unit tests" in the [[CoralNet documentation]] for additional CoralNet-speci
 
 ### Requirements
 
-* Ensure that the Django MySQL user has all privileges on the test database.  For more info, see the [[Setup page|Setup]], under "Create a database and a user".
+* Ensure that the Django MySQL user has all privileges on the test database.  For more info, see [[Setup - MySQL - Create a database and a user|Setup#wiki-mysql]].
 * By default, [[settings.DEBUG is set to False for unit tests|https://docs.djangoproject.com/en/1.4/topics/testing/#other-test-conditions]], even if our settings file specifies it as True.  Thus, if you haven't already done so, you should make sure your development copy can run the server with settings.DEBUG == False.  This includes making sure static files are collected at settings.STATIC_ROOT; if this is not done, then running any test that uses the [[Test Client|https://docs.djangoproject.com/en/dev/topics/testing/#module-django.test.client]] may result in static-file-related errors (such as `The system cannot find the path specified: u'css/master.css'`).
 
 ### Running unit tests
