@@ -2,7 +2,7 @@ The procedures/workflows on this page are merely suggested workflows for working
 
 
 
-### Checking status
+## Checking status
 
 At any time, if you're not sure of the status of changed files, branches, etc., you can and should check the status of things with the following commands:
 * `git status`
@@ -10,7 +10,7 @@ At any time, if you're not sure of the status of changed files, branches, etc., 
 
 
 
-### Updating your local repository
+## Updating your local repository
 
 * Update _origin_, which is your local copy of the remote/upstream repo: `git fetch origin`.  If you get any output on this command, then there's something new from the upstream master branch, and you should proceed with the rest of these steps.
 * If you currently have any changes that you don't want to commit yet:
@@ -29,7 +29,7 @@ At any time, if you're not sure of the status of changed files, branches, etc., 
     
     
     
-### Starting work on the code
+## Starting work on the code
 
 * First, follow the procedure on Updating.  If you don't have any changes yet or you aren't working in another branch yet, then disregard those parts of the procedure.
 
@@ -39,7 +39,7 @@ At any time, if you're not sure of the status of changed files, branches, etc., 
 
 
 
-### Committing
+## Committing
 
 It's highly recommended to use an IDE (such as PyCharm) or a similar tool for committing changes.  It will make reviewing changes much easier.  However, you can also commit via git commands:
 
@@ -53,7 +53,7 @@ In general, it's a good idea to commit early and often instead of saving up for 
 
 
 
-### Pushing
+## Pushing
 
 * Check your status to make sure you don't have any indexed, uncommitted changes.  If you do, commit, stash, or revert those changes, whatever is applicable.
 
@@ -67,7 +67,7 @@ In general, it's a good idea to commit early and often instead of saving up for 
 
 
 
-### Handling Conflicts
+## Handling Conflicts
 
 When you do a rebase to merge changes you made with changes someone else made, and the changes are in the same files, a conflict may occur.  Git will tell you if there are conflicts during the rebase.  Then, to resolve the conflicts:
 
