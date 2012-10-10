@@ -7,6 +7,7 @@ __Contents__
 * [[Python utilities and packages|Setup#wiki-python-packages]]
 * [[Development environment|Setup#wiki-environment]]
 * [[Final setup steps for Django|Setup#wiki-final-django]]
+* [[Celery|Setup#wiki-celery]]
 
 <a name="git"></a>
 ## Git and GitHub
@@ -167,6 +168,8 @@ Try running the server.
 Try running some unit tests.
 * For more info, see "Running unit tests" in [[Django notes]].
 
+<a name="celery"></a>
 ## Celery
 
 TODO
+* Setting up Celery probably won't be necessary immediately.  It'll only be necessary if you are working on anything related to asynchronous tasks.
