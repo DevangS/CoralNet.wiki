@@ -13,8 +13,9 @@ __Contents__
 ## Checking status
 
 At any time, if you're not sure of the status of changed files, branches, etc., you can and should check the status of things with the following commands:
-* `git status`
-* `gitk --all`
+* `git status` to see file statuses
+* `gitk --all` for a graph display of commits and branches
+    * If you don't have gitk, you can [[use git log for a similar display|http://stackoverflow.com/a/5361546/859858]].
 
 
 <a name="updating"></a>
