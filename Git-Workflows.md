@@ -14,7 +14,7 @@ __Contents__
 
 At any time, if you're not sure of the status of changed files, branches, etc., you can and should check the status of things with the following commands:
 * `git status`
-* `gitk`
+* `gitk --all`
 
 
 <a name="updating"></a>
