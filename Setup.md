@@ -107,6 +107,7 @@ Packages to install for CoralNet:
 Notes:
 * Many of the above packages will also auto-install other packages as dependencies, particularly django-sentry.
 * On Windows, if you get an error saying "Unable to find vcvarsall.bat", try [[this workaround|http://stackoverflow.com/a/5051281/859858]]. (Yes, unfortunately, it requires installing MinGW if you don't have it already.)
+* On Mac OS X (10.8 Mountain Lion): You will need to install PIL and libjpeg. Install homebrew and install libjpeg BEFORE installing pil. Once that is finished, run pip install pil. If you see the confirmation that jpeg files are supported, then the installation worked. If not, uninstall pil and try again.
 
 <a name="environment"></a>
 ## Development Environment
