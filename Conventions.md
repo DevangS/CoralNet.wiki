@@ -1,6 +1,6 @@
 ## Terminology
 
-* In the past, the artificial-intelligence entity that automatically annotates images has been variously called "robot annotator", "machine annotator", "automatic classifier", "robot classifier", etc.  However, the terminology should be consistent to avoid confusion, so we've decided on the name **machine annotator**.  The machine annotator should be consistently referred to by this name, especially in form help texts, or other writing that is visible to website users.
+* In the past, the artificial-intelligence entity that automatically annotates images has been variously called "robot annotator", "machine annotator", "automatic classifier", "robot classifier", etc.  However, the terminology should be consistent to avoid confusion, so we've decided on the name **machine annotator**.  The action of the machine annotator doing its work is **machine annotation**.  These terms should be used consistently, especially in form help texts, or other writing that is visible to website users.
 
 ## Language specific coding conventions
 
