@@ -28,7 +28,7 @@ Now, whenever you need to update code on the production server, you'd do the fol
 4.  Follow the Updating procedure on the [[Git workflows]] page.  This'll be simple because you almost never develop code on the production server; you just update it.  In particular, `git fetch origin`, `git checkout -- <path to file>`, and `git rebase origin/master` are probably all you will need.
 5.  If there are any new Python packages or other packages to install, then install them.
 6.  If there are any new settings to specify in settings_2.py, or new task helper functions to create in images/task_helpers.py, then do that.
-7.  If any static files (CSS, Javascript, etc.) were changed, run `python manage.py collectstatic` to serve those new static files.
+7.  If any static files (CSS, Javascript, etc.) were added or changed, run `python manage.py collectstatic` to serve those new static files.
 8.  If there are any new South migrations to run, then run those.
 9.  Start the server again with `apachectl start`.
 10. Take down the maintenance message.
