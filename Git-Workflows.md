@@ -94,12 +94,12 @@ When you do a rebase to merge changes you made with changes someone else made, a
 
 Creating branches is useful for keeping your changes organized without working directly in the master branch.  However, it's a good idea to delete branches that you've finished working on and have already merged into master, or branches that you no longer need for some other reason.  That way, whenever you want to see a list of all the branches (either local or remote), you don't see a bunch of really old branches that you don't care about anymore.
 
-To remove a local branch that you no longer need:
+To remove a _local_ branch that you no longer need:
 `git branch -d branchName`
 
-To remove a remote (i.e. pushed) branch that you no longer need, you can use:
+To remove a _remote_ (i.e. pushed) branch that you no longer need, you can use:
 `git push origin --delete branchName`
-(The --delete option only works in Git v1.7.0 or later.)
+* The --delete option only works in Git v1.7.0 or later.  Another syntax is `git push origin :branchName`, which works in Git v1.5.0 or later.  [[Source|http://stackoverflow.com/questions/2003505/how-do-i-delete-a-git-branch-both-locally-and-in-github]]
 
 If you remove a branch that's not merged into the master "line", then you'll delete the unmerged commits.  Before you do this, you should really make sure that the unmerged commits either:
 * consist of changes that are already incorporated into the master branch, or
