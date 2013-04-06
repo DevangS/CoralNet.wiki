@@ -97,8 +97,9 @@ Creating branches is useful for keeping your changes organized without working d
 To remove a local branch that you no longer need:
 `git branch -d branchName`
 
-To remove a remote (i.e. pushed) branch that you no longer need:
+To remove a remote (i.e. pushed) branch that you no longer need, you can use:
 `git push origin --delete branchName`
+(The --delete option only works in Git v1.7.0 or later.)
 
 If you remove a branch that's not merged into the master "line", then you'll delete the unmerged commits.  Before you do this, you should really make sure that the unmerged commits either:
 * consist of changes that are already incorporated into the master branch, or
