@@ -7,6 +7,7 @@ __Contents__
 * [[Committing|Git-workflows#wiki-committing]]
 * [[Pushing|Git-workflows#wiki-pushing]]
 * [[Handling conflicts|Git-workflows#wiki-conflicts|]]
+* [[Deleting a branch|Git-workflows#wiki-deleting-branch|]]
 
 
 <a name="status"></a>
@@ -86,3 +87,21 @@ When you do a rebase to merge changes you made with changes someone else made, a
     * b) Just drop your changes and accept the other person's version: `git checkout --theirs <path to file>`.
     * c) Just drop the other person's changes and go with your version: `git checkout --ours <path to file>`.  Obviously, check with the other person if you're not sure.
 * When there are no more files under "Unmerged paths," run `git rebase --continue` to resume the rebase.  If more conflicts happen, then resolve them in the same way.
+
+
+<a name="deleting-branch"></a>
+## Deleting a Branch
+
+Creating branches is useful for keeping your changes organized without working directly in the master branch.  However, it's a good idea to delete branches that you've finished working on and have already merged into master, or branches that you no longer need for some other reason.  That way, whenever you want to see a list of all the branches (either local or remote), you don't see a bunch of really old branches that you don't care about anymore.
+
+To remove a local branch that you no longer need:
+`git branch -d branchName`
+
+To remove a remote (i.e. pushed) branch that you no longer need:
+`git push origin --delete branchName`
+
+If you remove a branch that's not merged into the master "line", then you'll delete the unmerged commits.  Before you do this, you should really make sure that the unmerged commits either:
+* consist of changes that are already incorporated into the master branch, or
+* consist of changes that you really don't need anymore.
+
+To see the current branches that aren't merged into master, go [[here|https://github.com/DevangS/CoralNet/branches]].  Note that next to each branch, it says how many commits the branch is "ahead" of master.  That's the number of unmerged commits in that branch.
