@@ -51,11 +51,11 @@ Also, a robot table is created with fields. [For now, each robot will be tied to
 * SYNTAX: coralnet_preprocessImage(imageFile, preProcessedImageFile, preProcessParameterFile, imageHeightFile, errorLogfile);
 * DATABASE MOD: Image.processDate is set to the current date. 
 * DATEBASE MOD: Image.status.preprocessed := 'true'.
-* INPUT preProcessedImageFile should be /images/preprocess/<imageId>_<Image.processDate>.mat
+* INPUT preProcessedImageFile should be `<processing root>/preprocess/<imageId>_<Image.processDate>.mat`
 * INPUT imageFile is the original input image file.
-* INPUT preProcessParameterFile is stored in /images/preprocess/preProcessParameters.mat
-* INPUT pixel-cm is a file stored in /images/preprocess/<imageId>_imageHeight.txt (this file only contains a single integer indicating the image height)
-* INPUT errorLogfile is "errorlogs/preprocess_error.txt"
+* INPUT preProcessParameterFile is stored in `<processing root>/preprocess/preProcessParameters.mat`
+* INPUT pixel-cm is a file stored in `<processing root>/preprocess/<imageId>_imageHeight.txt` (this file only contains a single integer indicating the image height)
+* INPUT errorLogfile is `<processing root>/errorlogs/preprocess_error.txt`
 
 ### Feature extraction
 * tasks.MakeFeatures(image)
@@ -63,20 +63,20 @@ Also, a robot table is created with fields. [For now, each robot will be tied to
 * NOTE: we assume there is ALWAYS random point availible for an image.
 * SYNTAX: coralnet_makeFeatures(preProcessedImageFile, featureFile, rowColFile, featureExtractionParameterFile, errorLogfile);
 * DATABASE MOD: Image.status.featuresextracted := 'true'
-* INPUT preProcessedImageFile should be /images/preprocess/<imageId>_<Image.processDate>.mat
-* INPUT featureFile is /images/preprocess/<imageId>_<Image.processDate>.dat
+* INPUT preProcessedImageFile should be `<processing root>/preprocess/<imageId>_<Image.processDate>.mat`
+* INPUT featureFile is `<processing root>/preprocess/<imageId>_<Image.processDate>.dat`
 * INPUT rowColFile is a N by 2 text file with entries [row col] on each row. (.txt)
-* INPUT featureExtractionParameterFile is stored in /images/features/featureExtractionParameters.mat
-* INPUT errorLogfile is "/errorlogs/features_error.txt"
+* INPUT featureExtractionParameterFile is stored in `<processing root>/features/featureExtractionParameters.mat`
+* INPUT errorLogfile is `<processing root>/errorlogs/features_error.txt`
 
 ### Classify Images
 * tasks.Classify(image)
 * PREREQ: image.status.featuresextracted AND !Image.isAnnotatedByHuman AND Exist robot for that source AND Image.latestRobotAnnotation < RV
 * NOTE: RV is the latest robot version of this source, found by looking in the robot-table. 
 * SYNTAX: coralnet_classify(featureFile, modelFile, labelFile, classifyErrorLog);
-* INPUT featureFile is /images/preprocess/<imageId>_<Image/processDate>.dat
-* INPUT modelFile is /image/models/<image.source.id>_<RV>_<datestr>.txt
-* INPUT labelFile is /image/classify/<imageId>_<Image.processDate>.txt
+* INPUT featureFile is `<processing root>/preprocess/<imageId>_<Image/processDate>.dat`
+* INPUT modelFile is `<processing root>/models/<image.source.id>_<RV>_<datestr>.txt`
+* INPUT labelFile is `<processing root>/classify/<imageId>_<Image.processDate>.txt`
 * DATABASE MOD: Image.status := '3'.
 * DATABASE MOD: Image.latestRobotAnnotation = RV.
 * DATABASE MOD: Reads the labelfile and creates new annotations using the robot user together with RV.
@@ -84,7 +84,7 @@ Also, a robot table is created with fields. [For now, each robot will be tied to
 ### Add Labels To Feature Files
 * tasks.addLabelsToFeatures(image)
 * PREREQ: image.status.annotatedByHuman AND image.status.featuresExtracted
-* INPUT featureFile is /images/preprocess/<imageId>_<Image.processDate>.dat
+* INPUT featureFile is `<processing root>/preprocess/<imageId>_<Image.processDate>.dat`
 * DATABASE MOD: images.status.featureFileHasHumanLabels := true
 
 ### Train Classifier
