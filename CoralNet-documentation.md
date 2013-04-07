@@ -9,11 +9,6 @@ __Contents__
 <a name="machine-annotator"></a>
 ## Machine annotator
 
-### Task management
-A cronjob will start 3.03 am every day and call /cnhome/runScheduler.sh. This will, in turn start the python interpreter and call runScheduler.py. This function only does one thing: imports CoralNet.images.tasks and starts processAllSources(). processAllSources() will loop through all sources that have the enable_automated_classifier=true, and process them according to below. It uses a very simple filesystem hack to make sure that only (maximum) one copy of processAllSources at the same time (namely, it will create a file: '/cnhome/images/robot_running_flag') before it starts and remove it once it is done. The reason for this is that we don't want two wrapper function running at the same time for concurrency reasons. 
-
-The cronjob is in the sudo user account, do: sudo crotab -e to see or edit. The system cron job log is in /var/log/cron.log.
-
 ### Details about the system
 
 The automated system consist of several modules
