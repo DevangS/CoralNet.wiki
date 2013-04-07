@@ -1,9 +1,105 @@
 This page is for information on the CoralNet codebase that developers need to know.  It only contains information specific to CoralNet; information general to Django can be found in the [[Django notes]] page.
 
 __Contents__
+* [[Machine annotator|CoralNet documentation#wiki-machine-annotator]]
 * [[Maintenance notice|CoralNet documentation#wiki-maintenance]]
 * [[Settings files|CoralNet documentation#wiki-settings]]
 * [[Unit tests|CoralNet documentation#wiki-tests]]
+
+<a name="machine-annotator"></a>
+## Machine annotator
+
+### Task management
+A cronjob will start 3.03 am every day and call /cnhome/runScheduler.sh. This will, in turn start the python interpreter and call runScheduler.py. This function only does one thing: imports CoralNet.images.tasks and starts processAllSources(). processAllSources() will loop through all sources that have the enable_automated_classifier=true, and process them according to below. It uses a very simple filesystem hack to make sure that only (maximum) one copy of processAllSources at the same time (namely, it will create a file: '/cnhome/images/robot_running_flag') before it starts and remove it once it is done. The reason for this is that we don't want two wrapper function running at the same time for concurrency reasons. 
+
+The cronjob is in the sudo user account, do: sudo crotab -e to see or edit. The system cron job log is in /var/log/cron.log.
+
+### Details about the system
+
+The automated system consist of several modules
+* Preprocess image
+* Extract image features
+* Classify images
+* Train classifier
+
+
+For the discussion below, lets define, TI = 50, to be a source threshold on the number of annotated images needed before training begins. I also assume the following fields exist in the Image and Source objects.
+
+* Image.status.preprocessed
+* Image.status.featuresextracted
+* Image.status.hasRandomPoints
+* Image.status.annotatedByRobot
+* Image.status.annotatedByHuman
+* Image.status.featureFileHasHumanLabels
+* Image.status.usedForTraining
+* Image.processDate - this is set by tasks.preProcess(Image) and is appended to all derived files used in the feature extraction process
+* Image.latestRobotAnnotationVersion
+* Source.TI = 50 (by default)
+
+Also, a robot table is created with fields. [For now, each robot will be tied to a Source, ''not'' a Label Set. I need to do some experiments first before we decide about this.
+* [long int] id
+* [long int] Source (there will be one robot per source)
+* [long int] Version
+* [string] pathToModel
+* [datetime object] datetime
+* [Long int] time_to_train
+
+[NOTE: we use a single, global dictionary for all feature mapping. If this is updated, all feature extraction needs to be rerun manually. This is stored in preprocessparameters.mat struct].
+
+### Generate Random points
+* tasks.GenerateRandomPoints(image)
+* PREREQ: (annotation area)
+
+### Preprocess image
+* tasks.PreprocessImage(image)
+* PREREQ: (the imageHeight field of the image object) OR (the imageHeight field of the source is set)
+* SYNTAX: coralnet_preprocessImage(imageFile, preProcessedImageFile, preProcessParameterFile, imageHeightFile, errorLogfile);
+* DATABASE MOD: Image.processDate is set to the current date. 
+* DATEBASE MOD: Image.status.preprocessed := 'true'.
+* INPUT preProcessedImageFile should be /images/preprocess/<imageId>_<Image.processDate>.mat
+* INPUT imageFile is the original input image file.
+* INPUT preProcessParameterFile is stored in /images/preprocess/preProcessParameters.mat
+* INPUT pixel-cm is a file stored in /images/preprocess/<imageId>_imageHeight.txt (this file only contains a single integer indicating the image height)
+* INPUT errorLogfile is "errorlogs/preprocess_error.txt"
+
+### Feature extraction
+* tasks.MakeFeatures(image)
+* PREREQ: Image.status.preprocess = true 
+* NOTE: we assume there is ALWAYS random point availible for an image.
+* SYNTAX: coralnet_makeFeatures(preProcessedImageFile, featureFile, rowColFile, featureExtractionParameterFile, errorLogfile);
+* DATABASE MOD: Image.status.featuresextracted := 'true'
+* INPUT preProcessedImageFile should be /images/preprocess/<imageId>_<Image.processDate>.mat
+* INPUT featureFile is /images/preprocess/<imageId>_<Image.processDate>.dat
+* INPUT rowColFile is a N by 2 text file with entries [row col] on each row. (.txt)
+* INPUT featureExtractionParameterFile is stored in /images/features/featureExtractionParameters.mat
+* INPUT errorLogfile is "/errorlogs/features_error.txt"
+
+### Classify Images
+* tasks.Classify(image)
+* PREREQ: image.status.featuresextracted AND !Image.isAnnotatedByHuman AND Exist robot for that source AND Image.latestRobotAnnotation < RV
+* NOTE: RV is the latest robot version of this source, found by looking in the robot-table. 
+* SYNTAX: coralnet_classify(featureFile, modelFile, labelFile, classifyErrorLog);
+* INPUT featureFile is /images/preprocess/<imageId>_<Image/processDate>.dat
+* INPUT modelFile is /image/models/<image.source.id>_<RV>_<datestr>.txt
+* INPUT labelFile is /image/classify/<imageId>_<Image.processDate>.txt
+* DATABASE MOD: Image.status := '3'.
+* DATABASE MOD: Image.latestRobotAnnotation = RV.
+* DATABASE MOD: Reads the labelfile and creates new annotations using the robot user together with RV.
+
+### Add Labels To Feature Files
+* tasks.addLabelsToFeatures(image)
+* PREREQ: image.status.annotatedByHuman AND image.status.featuresExtracted
+* INPUT featureFile is /images/preprocess/<imageId>_<Image.processDate>.dat
+* DATABASE MOD: images.status.featureFileHasHumanLabels := true
+
+### Train Classifier
+* tasks.Train(Source)
+* PREREQ: (Exist image where images.featureFileHasHumanLabels AND not(image.usedForTraining ) 
+* NOTE: we don not require ( #images with image.featureFileHasHumanLabels > source.TI )
+* SYNTAX: 
+* DATABASE MOD: Will add an entry to the robot-table specifying the robot version, the date, path to the new model, and other meta data fields.
+
+
 
 <a name="maintenance"></a>
 ## Maintenance notice
