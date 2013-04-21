@@ -98,6 +98,7 @@ Packages to install for CoralNet:
 * django-sentry<1.13
     * Make sure you install 'django-sentry', not 'sentry'.
     * 1.13 and above obsolete sentry.client, which we use, hence the <1.13.
+    * If < is a special character in your shell, try: `pip install "django-sentry<1.13"`
 * django-dajaxice
 * django-dajax
 * django-celery
