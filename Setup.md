@@ -87,9 +87,9 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 * You can download virtualenv using pip (described below).
 * Create an env for CoralNet, and be sure to activate that env before pip-installing any packages that you will use only for CoralNet.
 * For packages that can't be pip-installed, first install the package normally, into your global Python installation (e.g. something like `C:\Python27` on Windows).  Then go to your global Python installation's `Lib/site-packages` directory and locate the package's directory (and `.pth` file, if any).  Copy these into the CoralNet env's `Lib/site-packages` directory.  This should "install" the packages into that env.
-* If you use an IDE such as PyCharm, you may have to:
-    * Point it toward the `Scripts/python.exe` of your CoralNet env.  In PyCharm, you would set this in Settings -> Project Settings -> Project Interpreter -> Python Interpreters.
-    * Do something in order to make PyCharm find your unit tests. (TODO: not solved yet)
+* If you use the PyCharm IDE (described later), you may have to:
+    * Point it toward the `Scripts/python.exe` of your CoralNet env.  You would set this in Settings -> Project Settings -> Project Interpreter -> Python Interpreters.
+    * Manually make Run/Debug configurations to make PyCharm find and run your unit tests.
 
 ### Packages to download and install with pip
 
