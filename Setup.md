@@ -176,9 +176,10 @@ For more info, see [[Django notes - Media and static files|Django-notes#wiki-med
 ### Running
 
 Try running the server.
-* From the project root directory, run `python manage.py runserver` and wait for the server to start.
+* From the project root directory, run `python manage.py runserver` and wait for the server to start. (Or run the server in your IDE.)
 * Visit `http://127.0.0.1:8000/` in a web browser.  If things work, that should take you to the website homepage.
-* Visit various other pages using the links on the website.
+* Browse the website to see if the various pages work.
+* Try creating labels, sources, labelsets, uploading images, and annotating images.
 
 Try running some unit tests.
 * For more info, see [[Django notes - Running unit tests|Django notes#wiki-tests]].
