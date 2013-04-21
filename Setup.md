@@ -156,6 +156,7 @@ The following files aren't in the Git repository, but must be created on each ma
 * Make sure you've installed South (the Python package) before proceeding.
 * Make sure that in settings_2.py, the DATABASES setting's NAME, USER, and PASSWORD correspond to the database name, username, and user password that you created when configuring MySQL.  Using the example given in the MySQL setup section, NAME would be `'coralnet'`, USER would be `'usernamehere'`, and PASSWORD would be `'passwordhere'`.  If you don't configure DATABASES correctly, you'll probably get some kind of "permission denied" error on the following steps.
 * From the project root directory, run `python manage.py syncdb` to create the database tables that aren't under South control.
+    * At this point, you'll probably be asked to create a superuser, which is a website user with all available privileges.  Create one, and write down the username and password.  Later, you can log in to your website as this superuser.
 * Then run `python manage.py migrate` to create the database tables that are under South control.  Note that this is done by creating some initial tables and then applying a bunch of changes to them (these changes corresponded to how CoralNet's database tables changed over time), so it can take a little while to complete.
 
 ### Collecting static files
