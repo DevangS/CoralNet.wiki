@@ -4,7 +4,7 @@ __Contents__
 * [[Git and GitHub|Setup#wiki-git]]
 * [[MySQL|Setup#wiki-mysql]]
 * [[Python|Setup#wiki-python]]
-* [[Python utilities and packages|Setup#wiki-python-packages]]
+* [[Python packages|Setup#wiki-python-packages]]
 * [[Development environment|Setup#wiki-environment]]
 * [[Final setup steps for Django|Setup#wiki-final-django]]
 * [[Celery|Setup#wiki-celery]]
@@ -64,9 +64,10 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 * For Windows, if your have a 32-bit machine, get 32-bit Python.  If you have a 64-bit machine, it's recommended to still get 32-bit Python.  64 bit is workable, but [[can make things tricky|http://tech.valgog.com/2010/01/after-installing-64-bit-windows-7-at.html]]; also, certain Python utilities like PyYAML don't seem to have 64-bit Windows binaries.
 
 <a name="python-packages"></a>
-## Python utilities and packages
+## Python packages
 
-### Utilities to download and install
+### Packages to download and install manually
+
 * [[pip|http://www.pip-installer.org/en/latest/installing.html]]
     * There are two main tools used to install Python packages: pip, and easy_install (aka setuptools).  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
 * MySQL-Python adapter
@@ -78,12 +79,18 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
     * On Mac OS X (10.8 Mountain Lion): You will need to install PIL and libjpeg. Install homebrew and install libjpeg BEFORE installing pil. Once that is finished, run pip install pil. If you see the confirmation that jpeg files are supported, then the installation worked. If not, uninstall pil and try again.
     * On Linux, you might have better luck installing [[Pillow|https://pypi.python.org/pypi/Pillow/2.0.0]] instead of plain PIL.
 * [[NumPy|http://www.numpy.org/]]
-* [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
-    * Optional.  If you have previous installs of Django or other packages, and you want to keep those previous installs at particular version numbers, then consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
 
-### Installing packages with pip
+### Virtualenv (optional)
 
-[[Using pip|http://www.pip-installer.org/en/latest/usage.html]] - here are some commonly useful commands:
+[[virtualenv|http://pypi.python.org/pypi/virtualenv]] - if you have other Python projects that may require different versions of the same packages that CoralNet uses, then you should strongly consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
+
+* You can download virtualenv using pip (described below).
+* Create an env for CoralNet, and be sure to activate that env before pip-installing any packages that you will use only for CoralNet.
+* For packages that can't be pip-installed, first install the package normally, into your global Python installation (e.g. something like `C:\Python27` on Windows).  Then go to your global Python installation's `Lib/site-packages` directory and locate the package's directory (and `.pth` file, if any).  Copy these into the CoralNet env's `Lib/site-packages` directory.  This should "install" the packages into that env.
+
+### Packages to download and install with pip
+
+[[Read abot using pip|http://www.pip-installer.org/en/latest/usage.html]] - here are some commonly useful commands:
 * Install the latest version of my-package: `pip install my-package`
 * Upgrade an existing installation: `pip install -U my-package`
 * Upgrade an installation, without touching dependency packages: `pip install -U --no-deps my-package`
@@ -91,7 +98,7 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 * Install the latest version of my-package that's less than 1.2: `pip install my-package<1.2`
 * Uninstall my-package: `pip uninstall my-package`
 
-Packages to install for CoralNet:
+For CoralNet, get the following:
 * django==1.3.0
 * django-userena==1.0.1
     * This will probably auto-install django-guardian and easy_thumbnails (listed below) as dependencies.  This is fine.
