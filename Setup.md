@@ -73,6 +73,10 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
     * Install from [[source (.tar.gz)|http://sourceforge.net/projects/mysql-python/files/mysql-python/1.2.3/]], or via [[Windows binary|http://www.codegood.com/archives/129]].  If from a Windows binary, make sure to get 32 bit if your Python installation is 32 bit, or 64 bit if your Python is 64 bit. Note for OS X 10.8: the installation path is wrong for Mountain Lion. You'll have to resolve the path for where your installation of mySQL is in order for python to see it.
 * [[PyYAML|http://pyyaml.org/wiki/PyYAML]]
     * As of 2012 October 7, this is required to run most of the Django unit tests, because the fixtures (which specify initial database data) are written in YAML.
+* [[PIL (Python Imaging Library)|http://www.pythonware.com/products/pil/]]
+    * On Windows, you can just download the binary of the latest version, found in the link above.
+    * On Mac OS X (10.8 Mountain Lion): You will need to install PIL and libjpeg. Install homebrew and install libjpeg BEFORE installing pil. Once that is finished, run pip install pil. If you see the confirmation that jpeg files are supported, then the installation worked. If not, uninstall pil and try again.
+    * On Linux, you might have better luck installing [[Pillow|https://pypi.python.org/pypi/Pillow/2.0.0]] instead of plain PIL.
 * [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
     * Optional.  If you have previous installs of Django or other packages, and you want to keep those previous installs at particular version numbers, then consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
 
@@ -108,7 +112,6 @@ Packages to install for CoralNet:
 Notes:
 * Many of the above packages will also auto-install other packages as dependencies, particularly django-sentry.
 * On Windows, if you get an error saying "Unable to find vcvarsall.bat", try [[this workaround|http://stackoverflow.com/a/5051281/859858]]. (Yes, unfortunately, it requires installing MinGW if you don't have it already.)
-* On Mac OS X (10.8 Mountain Lion): You will need to install PIL and libjpeg. Install homebrew and install libjpeg BEFORE installing pil. Once that is finished, run pip install pil. If you see the confirmation that jpeg files are supported, then the installation worked. If not, uninstall pil and try again.
 
 <a name="environment"></a>
 ## Development Environment
