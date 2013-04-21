@@ -77,6 +77,7 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
     * On Windows, you can just download the binary of the latest version, found in the link above.
     * On Mac OS X (10.8 Mountain Lion): You will need to install PIL and libjpeg. Install homebrew and install libjpeg BEFORE installing pil. Once that is finished, run pip install pil. If you see the confirmation that jpeg files are supported, then the installation worked. If not, uninstall pil and try again.
     * On Linux, you might have better luck installing [[Pillow|https://pypi.python.org/pypi/Pillow/2.0.0]] instead of plain PIL.
+* [[NumPy|http://www.numpy.org/]]
 * [[virtualenv|http://pypi.python.org/pypi/virtualenv]]
     * Optional.  If you have previous installs of Django or other packages, and you want to keep those previous installs at particular version numbers, then consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
 
