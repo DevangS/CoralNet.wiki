@@ -24,14 +24,16 @@ Now, whenever you need to update code on the production server, you'd do the fol
 
 1.  SSH into the production server machine, and locate the directory with the project code.
 2.  Put up the maintenance message.  Set the maintenance time to be at least several minutes after the current time.  That way, users have some advance warning before you actually start messing with the site.  More info on the maintenance message: [[here|CoralNet-documentation#wiki-maintenance]]
-3.  Wait until your specified maintenance time begins.  Then stop the server with `apachectl stop`.  This is done because updating code while the server is running can temporarily leave the server code in an inconsistent state, which can lead to some very weird internal server errors.  (Note that this is only the case when settings.DEBUG = False, which it should be for production servers.)
-4.  Follow the Updating procedure on the [[Git workflows]] page.  This'll be simple because you almost never develop code on the production server; you just update it.  In particular, `git fetch origin`, `git checkout -- <path to file>`, and `git rebase origin/master` are probably all you will need.
-5.  If there are any new Python packages or other packages to install, then install them.
-6.  If there are any new settings to specify in settings_2.py, or new task helper functions to create in images/task_helpers.py, then do that.
-7.  If any static files (CSS, Javascript, etc.) were added or changed, run `python manage.py collectstatic` to serve those new static files.
-8.  If there are any new South migrations to run, then run those.
-9.  Start the server again with `apachectl start`.
-10. Take down the maintenance message.
+3.  Wait until your specified maintenance time begins.
+4.  Stop the server with `apachectl stop`.  This is done because updating code while the server is running can temporarily leave the server code in an inconsistent state, which can lead to some very weird internal server errors.  (Note that this is only the case when settings.DEBUG = False, which it should be for production servers.)
+5.  Follow the Updating procedure on the [[Git workflows]] page.  This'll be simple because you almost never develop code on the production server; you just update it.  In particular, `git fetch origin`, `git checkout -- <path to file>`, and `git rebase origin/master` are probably all you will need.
+6.  If there are any new Python packages or other packages to install, then install them.
+7.  If there are any new settings to specify in settings_2.py, or new task helper functions to create in images/task_helpers.py, then do that.
+8.  If any static files (CSS, Javascript, etc.) were added or changed, run `python manage.py collectstatic` to serve those new static files.
+9.  If there are any new South migrations to run, then run those.
+10. Start the server again with `apachectl start`.
+11. If possible, quickly test the new functionality to check that's it's working.
+12. Take down the maintenance message.
 
 
 <a name="server-error"></a>
