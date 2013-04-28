@@ -49,7 +49,23 @@ Special cases:
 <a name="running-south"></a>
 ## Running South migrations
 
-TODO
+The [[South documentation|http://south.readthedocs.org/]] is pretty readable and is a great resource to understand what South does and how to use it.
+
+To get at least the basics of what database migrations are and what South does about them, read: [[What are migrations?|http://south.readthedocs.org/en/latest/whataremigrations.html]], and at least skim the Tutorial's [[Part 1|http://south.readthedocs.org/en/latest/tutorial/part1.html]] and [[Part 2|http://south.readthedocs.org/en/latest/tutorial/part2.html]]. It's also recommended to read the whole Tutorial, though; it could spare you some confusion later on.
+
+Here's a quick run-down on running South migrations:
+
+0. Check which migrations have yet to be run by typing `python manage.py migrate --list` (or `python manage.py migrate <appname> --list` to just see migrations for a particular app).
+0. Run the migrations that you haven't yet run.  You can run these:
+    * All at once: `python manage.py migrate`
+    * One app at a time: `python manage.py migrate <appname>`
+    * One migration at a time. If you've already run up to migration 0003 in your app and the migrations go up to 0005, you can use `python manage.py migrate <appname> 0004` to just run migration 0004 and not 0005.
+    * In a dry-run mode, meaning you'll "test" the migrations without actually applying them to your database: `python manage.py migrate --db-dry-run`. Note that certain migrations cannot be dry-run, however, in which case this command would do nothing for that migration.
+    * As backwards migrations: if you've just run migration 0003 and you want to roll back, you can do `python manage.py migrate <appname> 0002` to do so.
+
+Notes:
+
+* See the [[database-specific issues|http://south.readthedocs.org/en/latest/databaseapi.html#database-specific-issues]]. CoralNet uses MySQL, so if something goes wrong during a migration, South will probably turn up a long and fairly scary-looking error message, saying that your database may now be in an inconsistent state that is "between" migrations. This can be a pain to sort out. If this happens, then before trying anything else, you may want to go into the MySQL command line and examine your tables manually to get a sense of what has happened (i.e. are you really in a state that's between migrations, or did the migration just fail at the start, meaning you can just figure out what's wrong and re-run the migration?).
 
 <a name="creating-south"></a>
 ## Creating South migrations
