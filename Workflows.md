@@ -70,4 +70,20 @@ Notes:
 <a name="creating-south"></a>
 ## Creating South migrations
 
-TODO
+If you haven't already, see the "Running South migrations" section for some basic info on migrations.
+
+The following procedure applies mainly to schema migrations. For data migrations (not as common), see [[Part 3|http://south.readthedocs.org/en/latest/tutorial/part3.html]] of the South Tutorial. Also note that the following procedure only covers the most common kinds of schema migrations. Read the rest of the South Tutorial for more special cases, such as custom fields and migration dependencies.
+
+0. Change one of the Django apps' models code.
+    * You'll need to go through the following steps to create a migration only if your change requires corresponding changes at the database level. This includes adding or deleting a model, adding or deleting a field, or making a field have `null=True` or `null=False`. It does not include some things like changing help text, or changing whether a field is `editable` in Django ModelForms that use that model.
+0. Run `python manage.py schemamigration <appname> --auto` for the app whose model code you changed. This will start the process of auto-generating a migration file.
+0. If you're adding or removing a field, or making a field accept null or not accept null, you may be asked to provide a default value for that field, so do so. You'll probably also be asked if you want the default value to apply only when this migration is run (a "one-off" default value), or if you want that default value to apply to this field from now on. Answer according to your needs.
+    * You may wonder why you need to supply a default value even when removing the field. The reason is that if you apply the backwards migration, you'll be re-adding that field, and adding the field requires a default value.
+0. The newly generated migration file will be in `<appname>/migrations`.
+0. Run the migration as described in the "Running South migrations" section.
+0. If you want to make extra sure that things will go smoothly (not a bad idea with migrations), try the backwards migration, too.  So a thorough test procedure would involve running forwards, backwards, then forwards again so you're up to date.
+0. When you're sure you're going to keep this migration, don't forget to add this migration file to Git version control so that other developers (and the server) can run the migration as well.
+
+Notes:
+
+* MySQL may have issues during the migration if you change a field from accepting null values (`null=True`) to not accepting null values (`null=False`). So if you do this, be aware that you may have to deal with an "inconsistent state" error.
