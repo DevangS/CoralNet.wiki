@@ -69,7 +69,7 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 ### Packages to download and install manually
 
 * [[pip|http://www.pip-installer.org/en/latest/installing.html]]
-    * There are two main tools used to install Python packages: pip, and easy_install (aka setuptools).  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
+    * There are two main tools used to install Python packages: pip, and easy_install.  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
 * MySQL-Python adapter
     * Install from [[source (.tar.gz)|http://sourceforge.net/projects/mysql-python/files/mysql-python/1.2.3/]], or via [[Windows binary|http://www.codegood.com/archives/129]].  If from a Windows binary, make sure to get 32 bit if your Python installation is 32 bit, or 64 bit if your Python is 64 bit. Note for OS X 10.8: the installation path is wrong for Mountain Lion. You'll have to resolve the path for where your installation of mySQL is in order for python to see it.
 * [[PyYAML|http://pyyaml.org/wiki/PyYAML]]
