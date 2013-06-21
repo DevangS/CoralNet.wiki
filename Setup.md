@@ -93,7 +93,7 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 
 ### Packages to download and install with pip
 
-[[Read abot using pip|http://www.pip-installer.org/en/latest/usage.html]] - here are some commonly useful commands:
+[[Read about using pip|http://www.pip-installer.org/en/latest/usage.html]] - here are some commonly useful commands:
 * Install the latest version of my-package: `pip install my-package`
 * Upgrade an existing installation: `pip install -U my-package`
 * Upgrade an installation, without touching dependency packages: `pip install -U --no-deps my-package`
