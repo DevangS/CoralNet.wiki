@@ -66,7 +66,7 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 <a name="python-packages"></a>
 ## Python packages
 
-### Packages to download and install manually
+### Packages with specific installation instructions
 
 * [[pip|http://www.pip-installer.org/en/latest/installing.html]]
     * There are two main tools used to install Python packages: pip, and easy_install.  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
