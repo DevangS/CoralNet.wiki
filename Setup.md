@@ -74,10 +74,14 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
     * Install from [[source (.tar.gz)|http://sourceforge.net/projects/mysql-python/files/mysql-python/1.2.3/]], or via [[Windows binary|http://www.codegood.com/archives/129]].  If from a Windows binary, make sure to get 32 bit if your Python installation is 32 bit, or 64 bit if your Python is 64 bit. Note for OS X 10.8: the installation path is wrong for Mountain Lion. You'll have to resolve the path for where your installation of mySQL is in order for python to see it.
 * [[PyYAML|http://pyyaml.org/wiki/PyYAML]]
     * As of 2012 October 7, this is required to run most of the Django unit tests, because the fixtures (which specify initial database data) are written in YAML.
-* [[PIL (Python Imaging Library)|http://www.pythonware.com/products/pil/]]
-    * On Windows, you can just download the binary of the latest version, found in the link above.
-    * On Mac OS X (10.8 Mountain Lion): You will need to install PIL and libjpeg. Install homebrew and install libjpeg BEFORE installing pil. Once that is finished, run pip install pil. If you see the confirmation that jpeg files are supported, then the installation worked. If not, uninstall pil and try again.
-    * On Linux, you might have better luck installing [[Pillow|https://pypi.python.org/pypi/Pillow/2.0.0]] instead of plain PIL.
+* [[PIL (Python Imaging Library)|http://www.pythonware.com/products/pil/]] OR [[Pillow|https://pypi.python.org/pypi/Pillow/]], a PIL fork
+    * Django previously didn't have a preferred Python imaging library, but [[as of Django 1.6|https://docs.djangoproject.com/en/dev/releases/1.6/#minor-features]], Pillow is considered "the preferred image manipulation library to use with Django."  Thus, it is probably best to install Pillow.
+    * PIL has packaging issues that make it cumbersome to install or otherwise work with.  This is one big reason why Pillow is preferred.  (Pillow installation may not be 100% smooth sailing, but it is still easier than PIL.)
+    * If installing Pillow, install version 2 or greater.
+    * System-specific tips:
+        * Pillow + Windows: As the Pillow page says (as of Pillow 2.1.0), using pip to install Pillow might not work in Windows. Instead, use `easy_install Pillow`.
+        * PIL + Windows: You can download a binary of the latest version, found in the PIL link above.
+        * PIL + Mac OS X (10.8 Mountain Lion): You will need to install PIL and libjpeg. Install homebrew and install libjpeg BEFORE installing pil. Once that is finished, run `pip install pil`. If you see the confirmation that jpeg files are supported, then the installation worked. If not, uninstall pil and try again.
 * [[NumPy|http://www.numpy.org/]]
 
 ### Virtualenv (optional)
