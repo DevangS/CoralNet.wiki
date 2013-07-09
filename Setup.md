@@ -83,6 +83,8 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
         * PIL + Windows: You can download a binary of the latest version, found in the PIL link above.
         * PIL + Mac OS X (10.8 Mountain Lion): You will need to install PIL and libjpeg. Install homebrew and install libjpeg BEFORE installing pil. Once that is finished, run `pip install pil`. If you see the confirmation that jpeg files are supported, then the installation worked. If not, uninstall pil and try again.
 * [[NumPy|http://www.numpy.org/]]
+    * On Windows, install with a binary (.exe), which can be [[found on PyPI|https://pypi.python.org/pypi/numpy]] instead of numpy.org (as of 2013 Jul 08).
+        * You can still use the binary even if you're installing to a virtualenv.  Just download the .exe, activate the virtualenv, then do `easy_install <path to .exe>`.
 
 ### Virtualenv (optional)
 
