@@ -70,8 +70,10 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 
 * [[pip|http://www.pip-installer.org/en/latest/installing.html]]
     * There are two main tools used to install Python packages: pip, and easy_install.  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
-* MySQL-Python adapter
-    * Install from [[source (.tar.gz)|http://sourceforge.net/projects/mysql-python/files/mysql-python/1.2.3/]], or via [[Windows binary|http://www.codegood.com/archives/129]].  If from a Windows binary, make sure to get 32 bit if your Python installation is 32 bit, or 64 bit if your Python is 64 bit. Note for OS X 10.8: the installation path is wrong for Mountain Lion. You'll have to resolve the path for where your installation of mySQL is in order for python to see it.
+* [[MySQL-Python adapter|http://sourceforge.net/projects/mysql-python/]]
+    * On Windows, install with the binary (.exe).  Make sure to get 32 bit, assuming your Python installation is 32 bit.
+        * You can still use the binary even if you're installing to a virtualenv.  Just download the .exe, activate the virtualenv, then do `easy_install <path to .exe>`.
+    * On Mac OS X 10.8: the installation path is wrong for Mountain Lion. You'll have to resolve the path for where your installation of mySQL is in order for python to see it.
 * [[PIL (Python Imaging Library)|http://www.pythonware.com/products/pil/]] OR [[Pillow|https://pypi.python.org/pypi/Pillow/]], a PIL fork
     * Django previously didn't have a preferred Python imaging library, but [[as of Django 1.6|https://docs.djangoproject.com/en/dev/releases/1.6/#minor-features]], Pillow is considered "the preferred image manipulation library to use with Django."  Thus, it is probably best to install Pillow.
     * PIL has packaging issues that make it cumbersome to install or otherwise work with.  This is one big reason why Pillow is preferred.  (Pillow installation may not be 100% smooth sailing, but it is still easier than PIL.)
