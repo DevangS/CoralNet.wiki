@@ -102,7 +102,7 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
     * On Windows, install with a binary (.exe), which can be [[found on PyPI|https://pypi.python.org/pypi/numpy]] instead of numpy.org (as of 2013 Jul 08).
         * You can still use the binary even if you're installing to a virtualenv.  Just download the .exe, activate the virtualenv, then do `easy_install <path to .exe>`.
 
-### Packages to download and install with pip
+### Packages that are straightforward to install with pip
 
 [[Read about using pip|http://www.pip-installer.org/en/latest/usage.html]] - here are some commonly useful commands:
 * Install the latest version of my-package: `pip install my-package`
