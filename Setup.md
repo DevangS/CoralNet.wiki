@@ -66,10 +66,26 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 <a name="python-packages"></a>
 ## Python packages
 
+### Pip
+
+* There are two main tools used to install Python packages: pip, and easy_install.  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].  It's recommended to use pip for most Python package installations.
+* [[Installing pip|http://www.pip-installer.org/en/latest/installing.html]] - If you don't already have virtualenv, install pip by either using get-pip or installing from source, as described in the link (as of 2013 Jul 08).
+
+### Virtualenv (optional)
+
+[[virtualenv|http://pypi.python.org/pypi/virtualenv]] - if you have other Python projects that may require different versions of the same packages that CoralNet uses, then you should strongly consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
+
+* You can install virtualenv using pip.
+* Create an env for CoralNet, and be sure to run the `activate` script for that env before installing any packages that you will use only for CoralNet.
+* If a package can't be installed in a virtualenv for whatever reason, you can try the following:
+    * Install the package into your global Python installation (e.g. something like `C:\Python27` on Windows).
+    * Go to your global Python installation's `Lib/site-packages` directory and locate the package's directory (and `.pth` file, if any).  Copy these into the CoralNet env's `Lib/site-packages` directory.  This should "install" the packages into that env.
+* If you use the PyCharm IDE (described later), you may have to:
+    * Point it toward the `Scripts/python.exe` of your CoralNet env.  You would set this in Settings -> Project Settings -> Project Interpreter -> Python Interpreters.
+    * Manually make Run/Debug configurations to make PyCharm find and run your unit tests.
+
 ### Packages with specific installation instructions
 
-* [[pip|http://www.pip-installer.org/en/latest/installing.html]]
-    * There are two main tools used to install Python packages: pip, and easy_install.  pip is newer and [[meant to improve on easy_install|http://www.pip-installer.org/en/latest/other-tools.html]].
 * [[MySQL-Python adapter|http://sourceforge.net/projects/mysql-python/]]
     * On Windows, install with the binary (.exe).  Make sure to get 32 bit, assuming your Python installation is 32 bit.
         * You can still use the binary even if you're installing to a virtualenv.  Just download the .exe, activate the virtualenv, then do `easy_install <path to .exe>`.
@@ -85,17 +101,6 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
 * [[NumPy|http://www.numpy.org/]]
     * On Windows, install with a binary (.exe), which can be [[found on PyPI|https://pypi.python.org/pypi/numpy]] instead of numpy.org (as of 2013 Jul 08).
         * You can still use the binary even if you're installing to a virtualenv.  Just download the .exe, activate the virtualenv, then do `easy_install <path to .exe>`.
-
-### Virtualenv (optional)
-
-[[virtualenv|http://pypi.python.org/pypi/virtualenv]] - if you have other Python projects that may require different versions of the same packages that CoralNet uses, then you should strongly consider using virtualenv.  It will allow you to keep separate sets of Python packages under separate directories.
-
-* You can download virtualenv using pip (described below).
-* Create an env for CoralNet, and be sure to activate that env before pip-installing any packages that you will use only for CoralNet.
-* For packages that can't be pip-installed, first install the package normally, into your global Python installation (e.g. something like `C:\Python27` on Windows).  Then go to your global Python installation's `Lib/site-packages` directory and locate the package's directory (and `.pth` file, if any).  Copy these into the CoralNet env's `Lib/site-packages` directory.  This should "install" the packages into that env.
-* If you use the PyCharm IDE (described later), you may have to:
-    * Point it toward the `Scripts/python.exe` of your CoralNet env.  You would set this in Settings -> Project Settings -> Project Interpreter -> Python Interpreters.
-    * Manually make Run/Debug configurations to make PyCharm find and run your unit tests.
 
 ### Packages to download and install with pip
 
