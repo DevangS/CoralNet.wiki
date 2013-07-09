@@ -125,7 +125,7 @@ For CoralNet, get the following:
 * django-supervisor
 
 Notes:
-* Many of the above packages will also auto-install other packages as dependencies, particularly django-sentry.
+* Many of the above packages will also auto-install other packages as dependencies, particularly django-sentry and django-celery.
 * On Windows, if you get an error saying "Unable to find vcvarsall.bat", try [[this workaround|http://stackoverflow.com/a/5051281/859858]]. (Yes, unfortunately, it requires installing MinGW if you don't have it already.)
 
 <a name="environment"></a>
