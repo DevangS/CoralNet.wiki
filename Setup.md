@@ -41,8 +41,8 @@ Follow [[GitHub's guide|https://help.github.com/articles/set-up-git]] for settin
 
 ### Database server setup
 There's a setup wizard for Windows, and other setup methods for other OSes.  Whichever way you install, make sure you do these things:
-* Enable InnoDB tables.  It's very important that the database tables support transactions.
-* Enable TCP/IP networking.  This will make it possible (or at least much easier) for Django to connect to MySQL.
+* Enable InnoDB tables (if this is asked).  It's very important that the database tables support transactions.
+* Enable TCP/IP networking.  This will make it easier for Django to connect to MySQL on a development machine.
 * When you set the root password, remember what that password is.
 
 ### Create a database and a user
