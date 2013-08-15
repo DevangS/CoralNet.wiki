@@ -26,7 +26,7 @@ Now, whenever you need to update code on the production server, you'd do the fol
 0.  Put up the maintenance message.  Set the maintenance time to be at least several minutes after the current time.  That way, users have some advance warning before you actually start messing with the site.  More info on the maintenance message: [[here|CoralNet-documentation#wiki-maintenance]]
 0.  Wait until your specified maintenance time begins.
 0.  Stop the server with `apachectl stop`.  This is done because updating code while the server is running can temporarily leave the server code in an inconsistent state, which can lead to some very weird internal server errors.  (Note that this is only the case when settings.DEBUG = False, which it should be for production servers.)
-0.  Follow the Updating procedure on the [[Git workflows]] page.  This'll be simple because you almost never develop code on the production server; you just update it.  In particular, `git fetch origin`, `git checkout -- <path to file>`, and `git rebase origin/master` are probably all you will need.
+0.  Follow the Updating procedure on the [[Git workflows]] page.  This'll be simple because you almost never develop code on the production server; you just update it.  In particular, `git fetch origin` and `git rebase origin/master` are probably all you will need.
 0.  If there are any new Python packages or other packages to install, then install them.
 0.  If there are any new settings to specify in settings_2.py, or new task helper functions to create in images/task_helpers.py, then do that.
 0.  If any static files (CSS, Javascript, etc.) were added or changed, run `python manage.py collectstatic` to serve those new static files.
