@@ -5,6 +5,7 @@ __Contents__
 * [[Resolving an internal server error|Workflows#wiki-server-error]]
 * [[Running South migrations|Workflows#wiki-running-south]]
 * [[Creating South migrations|Workflows#wiki-creating-south]]
+* [[Adding a user on a development server|Workflows#wiki-add-user-dev]]
 
 <a name="git"></a>
 ## Git workflows
@@ -87,3 +88,19 @@ The following procedure applies mainly to schema migrations. For data migrations
 Notes:
 
 * MySQL may have issues during the migration if you change a field from accepting null values (`null=True`) to not accepting null values (`null=False`). So if you do this, be aware that you may have to deal with an "inconsistent state" error.
+
+<a name="add-user-dev"></a>
+## Adding a user on a development server
+
+As a site admin/superuser, click Add User at the top of the site and fill out the form to add a user.
+
+Now, chances are you don't have a mail server on your machine, so the activation email can't be sent out. So, go to the admin site to activate that user manually:
+
+* Under "Auth", click "Users".
+* Click the newly added user.
+* Under "Permissions", check the "Active" checkbox.
+* Save.
+
+The user should be good to go now.
+
+(Note: Don't actually add the user through the admin site. The Add User form sets some special permissions that the admin site doesn't seem to provide an interface for.)
