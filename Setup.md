@@ -96,21 +96,23 @@ There's a setup wizard for Windows, and other setup methods for other OSes.  Whi
     * If installing Pillow, install version 2 or greater.
     * System-specific tips:
         * Pillow + Windows: As the Pillow page says (as of Pillow 2.1.0), using pip to install Pillow might not work in Windows. Instead, use `easy_install Pillow`.
+        * Pillow + Ubuntu: You'll first have to `apt-get` libraries depending on which image formats you need to support; for example, libjpeg8-dev to support jpeg.
         * PIL + Windows: You can download a binary of the latest version, found in the PIL link above.
         * PIL + Mac OS X (10.8 Mountain Lion): You will need to install PIL and libjpeg. Install homebrew and install libjpeg BEFORE installing pil. Once that is finished, run `pip install pil`. If you see the confirmation that jpeg files are supported, then the installation worked. If not, uninstall pil and try again.
 * [[NumPy|http://www.numpy.org/]]
     * On Windows, install with a binary (.exe), which can be [[found on PyPI|https://pypi.python.org/pypi/numpy]] instead of numpy.org (as of 2013 Jul 08).
         * You can still use the binary even if you're installing to a virtualenv.  Just download the .exe, activate the virtualenv, then do `easy_install <path to .exe>`.
 
-### Packages that are straightforward to install with pip
+### Packages that don't require special steps to install with pip
 
-[[Read about using pip|http://www.pip-installer.org/en/latest/usage.html]] - here are some commonly useful commands:
+[[Read about using pip|http://www.pip-installer.org/en/latest/reference/pip.html]] - here are some commonly useful commands:
 * Install the latest version of my-package: `pip install my-package`
 * Upgrade an existing installation: `pip install -U my-package`
 * Upgrade an installation, without touching dependency packages: `pip install -U --no-deps my-package`
 * Install version 1.2.3 of my-package: `pip install my-package==1.2.3`
 * Install the latest version of my-package that's less than 1.2: `pip install my-package<1.2`
 * Uninstall my-package: `pip uninstall my-package`
+* Install a package from an archive file (useful when a particular version isn't hosted on PyPi): `pip install path/or/url/to/archive`
 
 For CoralNet, get the following:
 * django==1.3.0
@@ -126,6 +128,7 @@ For CoralNet, get the following:
     * 1.13 and above obsolete sentry.client, which we use, hence the <1.13.
     * If < is a special character in your shell, try: `pip install "django-sentry<1.13"`
 * django-dajaxice==0.2
+    * You'll probably need to specify the URL instead of auto-finding it with pip: [[Get it here|https://pypi.python.org/pypi/django-dajaxice/0.2]]
 * django-dajax==0.8.4
 * django-celery
 * GChartWrapper
