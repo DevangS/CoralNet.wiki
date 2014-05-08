@@ -100,6 +100,7 @@ Now, chances are you don't have a mail server on your machine, so the activation
 * Click the newly added user.
 * Under "Permissions", check the "Active" checkbox.
 * Save.
+* Click the user again, and click "change password form" under the Password field. Use this form to change the user's password. You need to do this because there is no way to get the auto-generated password; it is only accessible through the activation email.
 
 The user should be good to go now.
 
