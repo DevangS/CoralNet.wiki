@@ -92,10 +92,12 @@ Notes:
 <a name="add-user-dev"></a>
 ## Adding a user on a development server
 
-As a site admin/superuser, click Add User at the top of the site and fill out the form to add a user.
+Chances are you don't have a mail server on your machine, so the activation email can't be sent out. However, there is a workaround.
 
-Now, chances are you don't have a mail server on your machine, so the activation email can't be sent out. So, go to the admin site to activate that user manually:
-
+* Open `accounts/forms.py` and comment out the `send_activation_email ...` line.
+* Log in as a site admin/superuser.
+* Click Add User at the top of the site, and fill out the form to add a user.
+* Go to the admin site. It should be something like: 127.0.0.1:8000/admin/
 * Under "Auth", click "Users".
 * Click the newly added user.
 * Under "Permissions", check the "Active" checkbox.
@@ -104,4 +106,4 @@ Now, chances are you don't have a mail server on your machine, so the activation
 
 The user should be good to go now.
 
-(Note: Don't actually add the user through the admin site. The Add User form sets some special permissions that the admin site doesn't seem to provide an interface for.)
+(Note: Don't actually _add_ the user through the admin site. The Add User form sets some special permissions that the admin site doesn't seem to provide an interface for.)
