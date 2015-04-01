@@ -20,10 +20,11 @@ Requirements before proceeding:
     * Using sudo on git commands, however, is [[generally a bad idea|https://help.github.com/articles/error-permission-denied-publickey]].  See the below requirements to set up Git permissions with your production server username.
 * To use Git on the production server, you must have a Git credential helper or SSH key set up on the production server.  See [[GitHub's guide|https://help.github.com/articles/set-up-git]] for more info (make sure to select the server's operating system at the top of the page).
 * You will need write permission for the directories in the Git repository.  To ensure that all project collaborators can write to the directories, you should make sure all of these directories have g+w (group write) permission and are under a group which all project collaborators are part of.  Suppose your group is called _admin_, and your project root directory is _CoralNet_.  Then you would run `sudo chgrp -R admin CoralNet` and `sudo chmod -R g+w CoralNet`.
-* Make sure the computer vision backend is not running! The easiest way to check that is to see whether a file "robot_running_flag" exists in the /cnhome/images directory. If that file exists, it means that the backend is processing images. This can in extreme cases take 2 days to complete. Another way is to use the 'top' command at the linux command line and see if the is any MATLAB or svm_train or svm_precict processes running. If there are, the backend is still processing. A third way is to look at the log files in /cnhome/logs, and see if there are any recent entries to cvlog.txt or celery_out.log. You may have to cancel the cronjob (sudo crontab -e) and then wait a day or two before the current batch of jobs competes
+* Make sure the computer vision backend is not running! The easiest way to check that is to see whether a file "robot_running_flag" exists in the /cnhome/images directory. If that file exists, it means that the backend is processing images. This can in extreme cases take 2 days to complete. Another way is to use the 'top' command at the linux command line and see if the is any MATLAB or svm_train or svm_precict processes running. If there are, the backend is still processing. A third way is to look at the log files in /cnhome/logs, and see if there are any recent entries to cvlog.txt or celery_out.log. A forth, and perhaps the best way is to check the django celery queue. Do this: >>>from celery.task.control import inspect >>> i = inspect() or >>> i.scheduled() or >>> i.active(). You may have to cancel the cronjob (sudo crontab -e) and then wait a day or two before the current batch of jobs competes. A good way to clear the queue is to restart celeryd (using the supervisord tool).
 
 Now, whenever you need to update code on the production server, you'd do the following:
 
+0.  Did you check that the vision tasks were not running!!!!???
 0.  SSH into the production server machine, and locate the directory with the project code.
 0.  Put up the maintenance message.  Set the maintenance time to be at least several minutes after the current time.  That way, users have some advance warning before you actually start messing with the site.  More info on the maintenance message: [[here|CoralNet-documentation#wiki-maintenance]]
 0.  Wait until your specified maintenance time begins.
@@ -36,6 +37,7 @@ Now, whenever you need to update code on the production server, you'd do the fol
 0. Start the server again with `apachectl start`.
 0. If possible, quickly test the new functionality to check that's it's working.
 0. Take down the maintenance message.
+0. If you have modified the tasks, restart celeryd (python manage.py supervisor shell).
 
 
 <a name="server-error"></a>
